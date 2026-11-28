@@ -31,8 +31,8 @@ class Utilisateur
     #[ORM\Column(length: 255)]
     private ?string $motDePasse = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $pays = null;
+    #[ORM\Column(length: 5, nullable: true)]
+    private ?string $codePostal = null;
 
     #[ORM\Column(options: ['default' => true])]
     private ?bool $actif = true;
@@ -122,14 +122,14 @@ class Utilisateur
         return $this;
     }
 
-    public function getPays(): ?string
+    public function getCodePostal(): ?string
     {
-        return $this->pays;
+        return $this->codePostal;
     }
 
-    public function setPays(?string $pays): static
+    public function setCodePostal(?string $codePostal): static
     {
-        $this->pays = $pays;
+        $this->codePostal = $codePostal;
 
         return $this;
     }

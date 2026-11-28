@@ -41,8 +41,8 @@ CREATE TABLE utilisateur(
     telephone VARCHAR(255),
     email VARCHAR(255) NOT NULL UNIQUE,
     mot_de_passe VARCHAR(255) NOT NULL,
-    pays VARCHAR(255),
     adresse VARCHAR(255),
+    code_postal VARCHAR(5),
     actif BOOLEAN NOT NULL DEFAULT true,
     role_id INT NOT NULL,
     FOREIGN KEY(role_id) REFERENCES role(id)
