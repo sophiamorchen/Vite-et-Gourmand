@@ -3,9 +3,76 @@
 {% block title %}Conditions générales de vente - {{ parent() }} {% endblock %}
 
 {% block body %}
-    <div class="container-fluid vg-container py-4">
-        <h1>Conditions générales de vente</h1>
-        <p>Page en construction</p>
-    </div>
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="mb-4">Conditions générales de vente</h1>
+                    <p class="fst-italic">Ce site a été réalisé dans le cadre d'un examen (ECF du titre professionnel Développeur Web et Web Mobile, Studi). L'entreprise Vite &amp; Gourmand et ses coordonnées sont fictives.</p>
+
+                    <h2 class="h4 mt-4">Article 1 - Objet</h2>
+                    <p>Les présentes conditions générales de vente (CGV) s'appliquent à toutes les commandes de menus passées sur le site https://morchen.alwaysdata.net auprès de Vite &amp; Gourmand, dont les informations figurent dans les <a href="{{ path('app_mentions_legales') }}">mentions légales</a>.</p>
+                    <p>Passer une commande vaut acceptation des présentes CGV.</p>
+
+                    <h2 class="h4 mt-4">Article 2 - Commande</h2>
+                    <p>Pour commander, le client doit avoir un compte et être connecté.</p>
+                    <p>Chaque menu est proposé pour un nombre minimum de personnes, indiqué sur sa fiche. Une commande ne peut pas être passée pour un nombre de personnes inférieur à ce minimum.</p>
+                    <p>Chaque menu peut avoir ses propres conditions (par exemple : délai minimum entre la commande et la prestation, précautions de conservation). Elles sont indiquées sur la fiche du menu. Le client doit en prendre connaissance avant de commander.</p>
+                    <p>Les allergènes de chaque plat sont indiqués sur la fiche du menu.</p>
+                    <p>Avant de valider sa commande, le client voit le détail du prix (prix du menu et prix de la livraison). Après validation, il reçoit un e-mail de confirmation.</p>
+                        
+
+                    <h2 class="h4 mt-4">Article 3 - Prix et réduction</h2>
+                    <p>Les prix sont indiqués en euros toutes taxes comprises. Le prix affiché sur un menu correspond au nombre minimum de personnes.</p>
+                    <p>Une réduction de 10 % est appliquée sur le prix du menu lorsque la commande compte au moins 5 personnes de plus que le nombre minimum indiqué sur le menu.</p>
+
+                    <h2 class="h4 mt-4">Article 4 - Livraison</h2>
+                    <p>La livraison est gratuite dans la ville de Bordeaux.
+                        En dehors de Bordeaux, elle est facturée 5 €, plus 0,59 € par kilomètre parcouru (aller et retour entre le siège de Vite &amp; Gourmand et le lieu de livraison).</p>
+                    <p>Le client indique à la commande : l'adresse, la date et l'heure souhaitée de livraison.</p>
+
+                    <h2 class="h4 mt-4">Article 5 - Paiement</h2>
+                    <p>Aucun paiement n'est demandé sur le site. Le client paie à la livraison, en espèces, par chèque ou par carte bancaire.</p>
+
+                    <h2 class="h4 mt-4">Article 6 - Modification et annulation par le client</h2>
+                    <p>Tant que la commande n'a pas été acceptée par Vite &amp; Gourmand, le client peut la modifier ou l'annuler depuis son espace.</p>
+                    <p>Toutes les informations peuvent être modifiées, sauf le menu choisi.</p>
+                    <p>Après acceptation, toute demande de modification ou d'annulation se fait en contactant l'entreprise (coordonnées dans les mentions légales).</p>
+
+                    <h2 class="h4 mt-4">Article 7 - Modification et annulation par Vite &amp; Gourmand</h2>
+                    <p>Vite &amp; Gourmand ne modifie ou n'annule une commande qu'après avoir contacté le client par téléphone ou par e-mail. Le motif de l'annulation est communiqué au client.</p>
+
+                    <h2 class="h4 mt-4">Article 8 - Prêt de matériel</h2>
+                    <p>Du matériel peut être prêté au client pour la prestation. Le client doit le restituer en prenant contact avec Vite &amp; Gourmand.</p>
+                    <p>Le délai de restitution est de 10 jours ouvrés. Il commence le jour où la commande passe au statut « en attente du retour de matériel », 
+                        le client en est informé par e-mail. </p>
+                    <p>Les jours ouvrés sont les jours du mardi au dimanche, jours fériés compris.</p>
+                        
+                    <p>Si le matériel n'est pas restitué dans ce délai, le client devra payer 600 € de frais.</p>
+
+                    <h2 class="h4 mt-4">Article 9 - Droit de rétractation</h2>
+                    <p>Conformément à l'article L221-28 du Code de la consommation, le droit de rétractation ne s'applique pas aux prestations de restauration fournies à une date déterminée. Les possibilités d'annulation sont celles prévues aux articles 6 et 7.</p>
+
+                    <h2 class="h4 mt-4">Article 10 - Avis</h2>
+                    <p>Quand sa commande est terminée, le client peut donner un avis depuis son espace (une note de 1 à 5 et un commentaire). Les avis sont publiés sur le site après validation par l'équipe, avec le prénom et l'initiale du nom.</p>
+
+                    <h2 class="h4 mt-4">Article 11 - Données personnelles</h2>
+                    <p>Les données du client sont traitées comme indiqué dans la rubrique « Données personnelles » des <a href="{{ path('app_mentions_legales') }}">mentions légales</a>.</p>
+
+                    <h2 class="h4 mt-4">Article 12 - Réclamations et médiation</h2>
+                    <p>Toute réclamation peut être adressée à Vite &amp; Gourmand par e-mail (contact@vite-et-gourmand.fr) ou par courrier (1 place de l'Exemple, 33000 Bordeaux).</p>
+                    <p>En cas de litige non résolu, le client peut recourir gratuitement à un médiateur de la consommation : Médiateur Conso Exemple (fictif), https://mediateur.example.</p>
+                        
+                    <h2 class="h4 mt-4">Article 13 - Droit applicable</h2>
+                    <p>Les présentes CGV sont soumises au droit français.</p>
+
+
+                </div>
+                
+            </div>
+        </div>
+   
+    </section>
+    
 
 {% endblock %}
