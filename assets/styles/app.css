@@ -137,3 +137,18 @@ font-face : définit la police du site, chargée par mon site
     outline: 2px solid var(--vg-beige);
     box-shadow: none;
 }
+
+/*-----------------FORMULAIRES----------------------------*/
+.form-control {
+    --bs-border-color: var(--vg-dark);
+}
+
+.form-control:focus {
+    border-color: var(--vg-dark);
+    box-shadow: none;
+}
+
+.form-control:focus-visible {
+    outline: 2px solid var(--vg-dark);
+    outline-offset: 2px;
+}
