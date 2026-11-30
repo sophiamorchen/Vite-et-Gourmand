@@ -4,8 +4,12 @@ namespace App\Entity;
 
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // règle : "valeur unique en base"
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
+#[UniqueEntity(fields: ['email'])] // deux comptes ne peuvent pas avoir le meme email
 class Utilisateur
 {
     #[ORM\Id]
@@ -26,7 +30,10 @@ class Utilisateur
     private ?string $telephone = null;
 
     #[ORM\Column(length: 255, unique: true)]
-    private ?string $email = null;
+    #[Assert\NotBlank] // entrée email : obligatoire (validator - coté serveur)
+    #[Assert\Email] // au format email (validator - coté serveur)
+    #[Assert\Length(max: 255)] // pas plus que la colonne (validator - coté serveur)
+    private ?string $email = null; // case peut être vide et commence vide -> quand l'objet est crée
 
     #[ORM\Column(length: 255)]
     private ?string $motDePasse = null;
@@ -103,7 +110,7 @@ class Utilisateur
         return $this->email;
     }
 
-    public function setEmail(string $email): static
+    public function setEmail(?string $email): static // méthode accepte de reçevoir du vide -> quand le formulaire remplit l'objet
     {
         $this->email = $email;
 
