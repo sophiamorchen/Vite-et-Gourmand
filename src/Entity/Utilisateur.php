@@ -6,11 +6,12 @@ use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // règle : "valeur unique en base"
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface; //L'interface "a un mot de passe"
 
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[UniqueEntity(fields: ['email'])] // deux comptes ne peuvent pas avoir le meme email
-class Utilisateur
+class Utilisateur implements PasswordAuthenticatedUserInterface // promet d'avoir un getPassword
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -116,9 +117,10 @@ class Utilisateur
         return $this;
     }
 
-    public function getMotDePasse(): ?string
+    //exigé par l'interface : Symfony appelle getPassword(), pas getMotDePasse()
+    public function getPassword(): ?string
     {
-        return $this->motDePasse;
+        return $this->motDePasse; // renvoie le mot de passe haché (ce qui est en base)
     }
 
     public function setMotDePasse(string $motDePasse): static
@@ -127,6 +129,7 @@ class Utilisateur
 
         return $this;
     }
+
 
     public function getCodePostal(): ?string
     {
