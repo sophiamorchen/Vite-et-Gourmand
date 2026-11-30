@@ -11,6 +11,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface; // Le service qui hache
 use App\Repository\RoleRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Mailer\MailerInterface; // service qui envoie les mails
+use Symfony\Component\Mime\Email; // la classe d'un email
 
 
 final class InscriptionController extends AbstractController
@@ -18,7 +20,7 @@ final class InscriptionController extends AbstractController
     // GET = afficher le formulaire ; POST = recevoir ce qui a été tapé
     // paramètres-objets ajoutés : Symfony les fournit (autowiring)
     #[Route('/inscription', name: 'app_inscription', methods: ['GET', 'POST'])]
-    public function index(Request $request, UserPasswordHasherInterface $passwordHasher, RoleRepository $roleRepository, EntityManagerInterface $entityManager): Response
+    public function index(Request $request, UserPasswordHasherInterface $passwordHasher, RoleRepository $roleRepository, EntityManagerInterface $entityManager, MailerInterface $mailer): Response
     {
         $utilisateur = new Utilisateur(); // 1. objet vide
         $form = $this->createForm(InscriptionType::class, $utilisateur); // 2. formulaire relié à l'objet
@@ -33,7 +35,21 @@ final class InscriptionController extends AbstractController
             $utilisateur->setRole($role);
             $entityManager->persist($utilisateur); // Doctrine surveille ce nouvel objet
             $entityManager->flush(); // Doctrine envoie l'insert en base (envoie les requêtes INSERT  UPDATE en base pour tous les objets surveillés) 
-            // a venir :  mail de bienvenue ,message flash
+            $email = (new Email())
+                ->to($utilisateur->getEmail())
+                ->subject('Email de bienvenue')
+                ->text('Bonjour ' . $utilisateur->getPrenom() . ",\n\n"
+                    . "Votre compte Vite & Gourmand a bien été créé. Merci de votre confiance !\n\n"
+                    . "Vous pouvez dès maintenant vous connecter avec votre adresse e-mail pour :\n"
+                    . "- commander un menu pour vos repas de fête ou vos événements ;\n"
+                    . "- suivre vos commandes depuis votre espace ;\n"
+                    . "- donner votre avis une fois votre prestation terminée.\n\n"
+                    . "Pour toute question, notre équipe reste à votre écoute via la page Contact du site.\n\n"
+                    . "À très bientôt,\n"
+                    . "Julie et José\n"
+                    . "Vite & Gourmand, traiteur à Bordeaux");
+            $mailer->send($email);
+
             $this->addFlash('success', 'Inscription réussie.');
             // Redirection vers l'accueil, code 303 ("voir une autre page", attendu par turbo)
             return $this->redirectToRoute('app_home', [], Response::HTTP_SEE_OTHER);
