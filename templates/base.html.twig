@@ -43,7 +43,14 @@
         </nav>
         <main>
 
-            {% block body %}{% endblock %}
+            {# Messages flash : affichés une fois, puis effacés #}
+            {% for message in app.flashes('success') %}
+                <div class="container-fluid vg-container">
+                    <div class="alert alert-success mt-4 mb-0">{{ message }}</div>
+                </div>
+            {% endfor %}
+            {% block body %}
+            {% endblock %}
         </main>
         <footer class="vg-footer mt-auto">
             <div class="container-fluid vg-container py-4">

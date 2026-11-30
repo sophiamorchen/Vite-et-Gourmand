@@ -34,6 +34,7 @@ final class InscriptionController extends AbstractController
             $entityManager->persist($utilisateur); // Doctrine surveille ce nouvel objet
             $entityManager->flush(); // Doctrine envoie l'insert en base (envoie les requêtes INSERT  UPDATE en base pour tous les objets surveillés) 
             // a venir :  mail de bienvenue ,message flash
+            $this->addFlash('success', 'Inscription réussie.');
             // Redirection vers l'accueil, code 303 ("voir une autre page", attendu par turbo)
             return $this->redirectToRoute('app_home', [], Response::HTTP_SEE_OTHER);
         }
