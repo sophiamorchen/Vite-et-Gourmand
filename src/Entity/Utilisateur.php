@@ -51,7 +51,6 @@ class Utilisateur
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $adresse = null;
 
-
     public function getId(): ?int
     {
         return $this->id;
