@@ -33,7 +33,9 @@ final class InscriptionController extends AbstractController
             $utilisateur->setRole($role);
             $entityManager->persist($utilisateur); // Doctrine surveille ce nouvel objet
             $entityManager->flush(); // Doctrine envoie l'insert en base (envoie les requêtes INSERT  UPDATE en base pour tous les objets surveillés) 
-            // a venir :  mail de bienvenue
+            // a venir :  mail de bienvenue ,message flash
+            // Redirection vers l'accueil, code 303 ("voir une autre page", attendu par turbo)
+            return $this->redirectToRoute('app_home', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('inscription/index.html.twig', [
