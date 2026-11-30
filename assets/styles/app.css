@@ -47,6 +47,9 @@ font-face : définit la police du site, chargée par mon site
     --bs-btn-active-border-color: var(--vg-dark);
     /* mon primary */
     --bs-btn-focus-shadow-rgb: 140, 100, 48;
+    /* ma couleur quand attribut disabled (ex : envoi de form -> Turbo désactive le bouton pour éviter la resoumission) */
+    --bs-btn-disabled-bg: var(--vg-primary);
+    --bs-btn-disabled-border-color: var(--vg-primary);
 }
 
 .btn-outline-dark {
