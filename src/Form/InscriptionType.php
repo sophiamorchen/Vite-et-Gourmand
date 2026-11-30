@@ -10,6 +10,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface; // L'objet qui reçoit les ->add()
 use Symfony\Component\OptionsResolver\OptionsResolver; // Pour régler data_class
 use Symfony\Component\Validator\Constraints as Assert; // mêmes règles que dans l'entité
+use Symfony\Component\Form\Extension\Core\Type\PasswordType; // champ masqué ("*****")
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType; // deux champs comparés
 
 class InscriptionType extends AbstractType
 {
@@ -40,6 +42,21 @@ class InscriptionType extends AbstractType
             ])
             // Aucune règle ici :  elles doivent être valables pour tous les comptes, donc elles sont dans l'entité
             ->add('email', EmailType::class, ['label' => 'Adresse e-mail'])
+            ->add('plainPassword', RepeatedType::class, [
+                'type' => PasswordType::class,
+                'mapped' => false,
+                'first_options' => ['label' => 'Mot de passe'],
+                'second_options' => ['label' => 'Confirmer le mot de passe'],
+                'invalid_message' => 'Les mots de passe ne correspondent pas',
+                'constraints' => [
+                    new Assert\NotBlank(),
+                    new Assert\Length(min: 10, max: 4096),
+                    new Assert\Regex('/[A-Z]/', message: 'Le mot de passe doit contenir au moins une majuscule.'),
+                    new Assert\Regex('/[a-z]/', message: 'Le mot de passe doit contenir au moins une minuscule.'),
+                    new Assert\Regex('/\d/', message: 'Le mot de passe doit contenir au moins un chiffre.'),
+                    new Assert\Regex('/[^a-zA-Z0-9]/', message: 'Le mot de passe doit contenir au moins un caractère spécial.'), // [^...] = sauf
+                ],
+            ])
             ->add('adresse', TextType::class, [
                 'label' => 'Adresse',
                 'constraints' => [
