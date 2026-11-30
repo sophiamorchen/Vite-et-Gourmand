@@ -13,6 +13,8 @@ use App\Repository\RoleRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Mailer\MailerInterface; // service qui envoie les mails
 use Symfony\Component\Mime\Email; // la classe d'un email
+use Psr\Log\LoggerInterface; // service qui écrit dans le journal (log)
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface; // type d'exception lancé par send() quand l'envoi échoue
 
 
 final class InscriptionController extends AbstractController
@@ -20,7 +22,7 @@ final class InscriptionController extends AbstractController
     // GET = afficher le formulaire ; POST = recevoir ce qui a été tapé
     // paramètres-objets ajoutés : Symfony les fournit (autowiring)
     #[Route('/inscription', name: 'app_inscription', methods: ['GET', 'POST'])]
-    public function index(Request $request, UserPasswordHasherInterface $passwordHasher, RoleRepository $roleRepository, EntityManagerInterface $entityManager, MailerInterface $mailer): Response
+    public function index(Request $request, UserPasswordHasherInterface $passwordHasher, RoleRepository $roleRepository, EntityManagerInterface $entityManager, MailerInterface $mailer, LoggerInterface $logger): Response
     {
         $utilisateur = new Utilisateur(); // 1. objet vide
         $form = $this->createForm(InscriptionType::class, $utilisateur); // 2. formulaire relié à l'objet
@@ -48,7 +50,16 @@ final class InscriptionController extends AbstractController
                     . "À très bientôt,\n"
                     . "Julie et José\n"
                     . "Vite & Gourmand, traiteur à Bordeaux");
-            $mailer->send($email);
+            try {
+                $mailer->send($email);
+            } catch (TransportExceptionInterface $e) { // seulement si l'envoi a échoué
+                // trace gardée : {id} et {erreur}
+                $logger->error('Échec envoi mail de bienvenue (utilisateur {id}) : {erreur}', [
+                    'id' => $utilisateur->getId(), // l'id existe déjà : flush a fait l'INSERT
+                    'erreur' => $e->getMessage(), // le message d'erreur du serveur de mail
+                ]);
+                $this->addFlash('warning', "Nous sommes navrés, votre mail de bienvenue n'a pas pu être envoyé.");
+            }
 
             $this->addFlash('success', 'Inscription réussie.');
             // Redirection vers l'accueil, code 303 ("voir une autre page", attendu par turbo)

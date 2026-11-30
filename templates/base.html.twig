@@ -49,6 +49,11 @@
                     <div class="alert alert-success mt-4 mb-0">{{ message }}</div>
                 </div>
             {% endfor %}
+            {% for message in app.flashes('warning') %}
+                <div class="container-fluid vg-container">
+                    <div class="alert alert-warning mt-4 mb-0">{{ message }}</div>
+                </div>
+            {% endfor %}
             {% block body %}
             {% endblock %}
         </main>
