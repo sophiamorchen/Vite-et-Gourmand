@@ -14,6 +14,7 @@ final class PageController extends AbstractController
     {
         return $this->render('page/mentions_legales.html.twig');
     }
+
     #[Route('/cgv', name: 'app_cgv')]
     public function cgv(): Response
     {
