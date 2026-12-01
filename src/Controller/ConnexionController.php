@@ -10,6 +10,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils; // Lit l
 final class ConnexionController extends AbstractController
 {
     // GET = afficher la page ; POST = envoi du formulaire (traité par Symfony, pas par ce controller)
+    // au 'clic' ("_username" et "_password" du form) tout se passe dans security.yaml (providers, user_checker, form_login) => Symfony intercepte l'envoi, avant ce contrôleur
     #[Route('/connexion', name: 'app_connexion', methods: ['GET', 'POST'])]
     public function index(AuthenticationUtils $authenticationUtils): Response
     {

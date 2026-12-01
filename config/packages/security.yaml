@@ -4,7 +4,7 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
-    providers:
+    providers:  # Symfony va chercher l'utilisateur qui cherche à se connecter en base (et le recharge à chaque page)
         app_user_provider: # nom choisi pour ce provider
             entity: # type : Entity User Provider (utilisateurs en base, via Doctrine)
                 class: App\Entity\Utilisateur # l'entité des utilisateurs
@@ -18,8 +18,8 @@ security:
         main:
             lazy: true
             provider: app_user_provider
-            user_checker: App\Security\UserChecker # vérifie aussi "actif" à la connexion
-            form_login: # active le FormLoginAuthenticator (connexion par formulaire)
+            user_checker: App\Security\UserChecker # vérifie si "actif" à la connexion
+            form_login: # active le FormLoginAuthenticator (connexion par formulaire) -> Symfony intercepte l'envoi du form, avant ton contrôleur : 
                 login_path: app_connexion # route de la PAGE de connexion (GET)
                 check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
                 enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion
