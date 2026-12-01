@@ -18,6 +18,7 @@ security:
         main:
             lazy: true
             provider: app_user_provider
+            user_checker: App\Security\UserChecker # vérifie aussi "actif" à la connexion
             form_login: # active le FormLoginAuthenticator (connexion par formulaire)
                 login_path: app_connexion # route de la PAGE de connexion (GET)
                 check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
