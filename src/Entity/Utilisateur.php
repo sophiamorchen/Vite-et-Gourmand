@@ -135,8 +135,17 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface /
     }
 
     // pour effacer les mots de passe gardés en clair
-    #[\Deprecated] // déprécié depuis Symfony 7.3, Symfony ne l'appelle plus et n'affiche pas d'avertissement
+    #[\Deprecated] // déprécié depuis Symfony 7.3, Symfony ne l'appelle plus et n'affiche pas d'avertissement, mais doit être présent obligatoirement (présent dans l'interface UserInterface)
     public function eraseCredentials(): void {}
+
+    // Ce qui est rangé dans la session à la fin de chaque page d'un utilisateur connecté: tout l'objet Utilisateur, sauf le vrai hash du mdp
+    public function __serialize(): array
+    {
+        $data = (array) $this; // cast en tableau : toutes les props de l'objet Utilisateur
+        // remplace le hash bcrypt par son empreinte crc32c (8 caractères) ; Symfony la compare à chaque page
+        $data["\0" . self::class . "\0motDePasse"] = hash('crc32c', $this->motDePasse);
+        return $data;
+    }
 
     public function setMotDePasse(string $motDePasse): static
     {
