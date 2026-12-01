@@ -37,13 +37,26 @@
                     </ul>
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="#">Connexion</a></li>
+                        <li class="nav-item"><a class="nav-link{% if route == 'app_inscription' %} active{% endif %}" {% if route == 'app_inscription' %} aria-current="page"{% endif %} href="{{ path('app_inscription') }}">Inscription</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
         <main>
 
-            {% block body %}{% endblock %}
+            {# Messages flash : affichés une fois, puis effacés #}
+            {% for message in app.flashes('success') %}
+                <div class="container-fluid vg-container">
+                    <div class="alert alert-success mt-4 mb-0">{{ message }}</div>
+                </div>
+            {% endfor %}
+            {% for message in app.flashes('warning') %}
+                <div class="container-fluid vg-container">
+                    <div class="alert alert-warning mt-4 mb-0">{{ message }}</div>
+                </div>
+            {% endfor %}
+            {% block body %}
+            {% endblock %}
         </main>
         <footer class="vg-footer mt-auto">
             <div class="container-fluid vg-container py-4">

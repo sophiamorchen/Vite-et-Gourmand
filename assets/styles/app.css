@@ -47,6 +47,9 @@ font-face : définit la police du site, chargée par mon site
     --bs-btn-active-border-color: var(--vg-dark);
     /* mon primary */
     --bs-btn-focus-shadow-rgb: 140, 100, 48;
+    /* ma couleur quand attribut disabled (ex : envoi de form -> Turbo désactive le bouton pour éviter la resoumission) */
+    --bs-btn-disabled-bg: var(--vg-primary);
+    --bs-btn-disabled-border-color: var(--vg-primary);
 }
 
 .btn-outline-dark {
@@ -136,4 +139,19 @@ font-face : définit la police du site, chargée par mon site
 .vg-footer :focus-visible {
     outline: 2px solid var(--vg-beige);
     box-shadow: none;
+}
+
+/*-----------------FORMULAIRES----------------------------*/
+.form-control {
+    --bs-border-color: var(--vg-dark);
+}
+
+.form-control:focus {
+    border-color: var(--vg-dark);
+    box-shadow: none;
+}
+
+.form-control:focus-visible {
+    outline: 2px solid var(--vg-dark);
+    outline-offset: 2px;
 }

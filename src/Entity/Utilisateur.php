@@ -4,9 +4,14 @@ namespace App\Entity;
 
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // règle : "valeur unique en base"
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface; //L'interface "a un mot de passe"
+
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
-class Utilisateur
+#[UniqueEntity(fields: ['email'])] // deux comptes ne peuvent pas avoir le meme email
+class Utilisateur implements PasswordAuthenticatedUserInterface // promet d'avoir un getPassword
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -26,13 +31,16 @@ class Utilisateur
     private ?string $telephone = null;
 
     #[ORM\Column(length: 255, unique: true)]
-    private ?string $email = null;
+    #[Assert\NotBlank] // entrée email : obligatoire (validator - coté serveur)
+    #[Assert\Email] // au format email (validator - coté serveur)
+    #[Assert\Length(max: 255)] // pas plus que la colonne (validator - coté serveur)
+    private ?string $email = null; // case peut être vide et commence vide -> quand l'objet est crée
 
     #[ORM\Column(length: 255)]
     private ?string $motDePasse = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $pays = null;
+    #[ORM\Column(length: 5, nullable: true)]
+    private ?string $codePostal = null;
 
     #[ORM\Column(options: ['default' => true])]
     private ?bool $actif = true;
@@ -43,7 +51,6 @@ class Utilisateur
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $adresse = null;
-
 
     public function getId(): ?int
     {
@@ -103,16 +110,17 @@ class Utilisateur
         return $this->email;
     }
 
-    public function setEmail(string $email): static
+    public function setEmail(?string $email): static // méthode accepte de reçevoir du vide -> quand le formulaire remplit l'objet
     {
         $this->email = $email;
 
         return $this;
     }
 
-    public function getMotDePasse(): ?string
+    //exigé par l'interface : Symfony appelle getPassword(), pas getMotDePasse()
+    public function getPassword(): ?string
     {
-        return $this->motDePasse;
+        return $this->motDePasse; // renvoie le mot de passe haché (ce qui est en base)
     }
 
     public function setMotDePasse(string $motDePasse): static
@@ -122,14 +130,15 @@ class Utilisateur
         return $this;
     }
 
-    public function getPays(): ?string
+
+    public function getCodePostal(): ?string
     {
-        return $this->pays;
+        return $this->codePostal;
     }
 
-    public function setPays(?string $pays): static
+    public function setCodePostal(?string $codePostal): static
     {
-        $this->pays = $pays;
+        $this->codePostal = $codePostal;
 
         return $this;
     }
