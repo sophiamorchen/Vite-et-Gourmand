@@ -7,11 +7,12 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // règle : "valeur unique en base"
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface; //L'interface "a un mot de passe"
+use Symfony\Component\Security\Core\User\UserInterface; // l'interface : "peut se connecter"
 
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[UniqueEntity(fields: ['email'])] // deux comptes ne peuvent pas avoir le meme email
-class Utilisateur implements PasswordAuthenticatedUserInterface // promet d'avoir un getPassword
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface // peut se connecter et a un mot de passe
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -122,6 +123,20 @@ class Utilisateur implements PasswordAuthenticatedUserInterface // promet d'avoi
     {
         return $this->motDePasse; // renvoie le mot de passe haché (ce qui est en base)
     }
+
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;   // cast en string : l'interface interdit de renvoyer null, mais la propriété $email peut être null (objet neuf, avant que le formulaire la remplisse)
+    }
+
+    public function getRoles(): array
+    {
+        return [$this->role->getNom()]; // un seul role, mis dans un tableau, attendu par Symfony
+    }
+
+    // pour effacer les mots de passe gardés en clair
+    #[\Deprecated] // déprécié depuis Symfony 7.3, Symfony ne l'appelle plus et n'affiche pas d'avertissement
+    public function eraseCredentials(): void {}
 
     public function setMotDePasse(string $motDePasse): static
     {
