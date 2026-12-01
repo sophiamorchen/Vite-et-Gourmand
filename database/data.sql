@@ -56,8 +56,8 @@ INSERT INTO allergene (nom) VALUES
     ('Sésame');
 
 INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, role_id) VALUES
-    ('Léa', 'Roux', 'Toulouse', '0100112233', 'lea.roux@test.fr', 'password_test', 2),
-    ('Luc', 'Brun', 'Toulouse', '0100223344', 'luc.brun@test.fr', 'password_test', 3);
+    ('Léa', 'Roux', 'Toulouse', '0600000001', 'lea.roux@test.fr', 'password_test', 2),
+    ('Luc', 'Brun', 'Toulouse', '0600000002', 'luc.brun@test.fr', 'password_test', 3);
 
 INSERT INTO menu (titre, description, prix, stock, nb_personne_minimum, conditions, theme_id, regime_id) VALUES
     ('de Pâques', 'Un repas de printemps pour fêter Pâques
@@ -128,10 +128,10 @@ INSERT INTO suivi (statut, date_heure, commande_id) VALUES
 INSERT INTO avis (description, note, statut, commande_id) VALUES
     ('Gigot parfait et livraison à l''heure. Toute la famille a adoré !', 5, 'validé', 1);
 
-INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, pays, adresse, role_id) VALUES 
-    ('Annie', null, 'Bordeaux', '0102030405', 'annie.datrin@test.fr', 'password_test', 'France', '6 rue perdrix', 3),
-    ('Lary', 'Épaltron', 'Bordeaux', '0102050907', 'lary.epaltron@test.fr', 'password_test', 'France', '6 rue du professeur', 3),
-    ('Rita', 'Panfre', 'Bordeaux', '0102055557', 'rita.panfre@test.fr', 'password_test', 'France', '8 rue de la berge', 3);
+INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, code_postal, adresse, role_id) VALUES 
+    ('Annie', null, 'Bordeaux', '0600000003', 'annie.datrin@test.fr', 'password_test', '33000', '6 rue perdrix', 3),
+    ('Lary', 'Épaltron', 'Bordeaux', '0600000004', 'lary.epaltron@test.fr', 'password_test', '33000', '6 rue du professeur', 3),
+    ('Rita', 'Panfre', 'Bordeaux', '0600000005', 'rita.panfre@test.fr', 'password_test', '33000', '8 rue de la berge', 3);
 
 INSERT INTO commande (adresse_livraison, date_commande, date_prestation, heure_livraison, prix_menu, prix_livraison, ville_livraison, nb_personnes, numero, statut, pret_materiel, restitution_materiel, mode_contact, menu_id, utilisateur_id) VALUES
     ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 35.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
