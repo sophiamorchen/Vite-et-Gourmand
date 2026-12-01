@@ -5,7 +5,10 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        app_user_provider: # nom choisi pour ce provider
+            entity: # type : Entity User Provider (utilisateurs en base, via Doctrine)
+                class: App\Entity\Utilisateur # l'entité des utilisateurs
+                property: email # la props utilisée pour trouver l'utilisateur
 
     firewalls:
         dev:
@@ -14,7 +17,11 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
+            form_login: # active le FormLoginAuthenticator (connexion par formulaire)
+                login_path: app_connexion # route de la PAGE de connexion (GET)
+                check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
+                enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall

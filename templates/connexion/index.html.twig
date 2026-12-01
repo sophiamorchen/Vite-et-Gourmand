@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - {{ parent() }} {% endblock %}
+
+{% block body %}
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <h1 class="mb-4">Connexion</h1>
+                    {% if error %}
+                        {# message traduit en français, sans détail sur quel input est faux #}
+                        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                    {% endif %}
+                    {# envoyé en POST à app_connexion : intercepté par form_login (security.yaml), pas par le controleur #}
+                    <form action="{{ path('app_connexion') }}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Adresse e-mail</label>
+                            {# name="_username" : nom attendu par form_login #}
+                            <input type="email" id="username" name="_username" value="{{ last_username }}" class="form-control" autocomplete="email" required>
+                        </div>
+                        <div class="mb-3">
+                            {# name : password : nom attenduu par form_login (security.yaml) ; current-password = mdp existant #}
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <input type="password" id="password" name="_password" class="form-control" autocomplete="current-password" required>
+                        </div>
+                        {# champ caché anti-CSRF : Twig y écrit "csrf-token", le JS le remplace par un vrai jeton à l'envoi ; form_login (security.yaml) le vérifie #}
+                        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
