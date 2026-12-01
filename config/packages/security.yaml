@@ -22,6 +22,8 @@ security:
                 login_path: app_connexion # route de la PAGE de connexion (GET)
                 check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
                 enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion
+            logout: # active la déconnexion
+                path: /deconnexion # aller sur cette adresse = être déconnecté
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
