@@ -25,7 +25,7 @@ class ResetPasswordRequestRepository extends ServiceEntityRepository implements 
 
     public function __construct(ManagerRegistry $registry)
     {
-        // Dit à la classe parente quelle entité ce repository gère (comme dans 
+        // Dit à la classe parente quelle entité ce repository gère
         parent::__construct($registry, ResetPasswordRequest::class);
     }
 

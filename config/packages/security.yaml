@@ -19,7 +19,7 @@ security:
             lazy: true
             provider: app_user_provider
             user_checker: App\Security\UserChecker # vérifie si "actif" à la connexion
-            form_login: # active le FormLoginAuthenticator (connexion par formulaire) -> Symfony intercepte l'envoi du form, avant ton contrôleur : 
+            form_login: # active le FormLoginAuthenticator (connexion par formulaire) -> Symfony intercepte l'envoi du form, avant mon contrôleur : 
                 login_path: app_connexion # route de la PAGE de connexion (GET)
                 check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
                 enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion
