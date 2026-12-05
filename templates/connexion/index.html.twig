@@ -26,6 +26,7 @@
                         </div>
                         {# champ caché anti-CSRF : Twig y écrit "csrf-token", le JS le remplace par un vrai jeton à l'envoi ; form_login (security.yaml) le vérifie #}
                         <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                        <p class="mb-3"><a href="{{ path('app_mot_de_passe_oublie') }}">Mot de passe oublié</a></p>
 
                         <button type="submit" class="btn btn-primary">Se connecter</button>
                     </form>
