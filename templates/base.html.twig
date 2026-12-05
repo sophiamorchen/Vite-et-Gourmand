@@ -37,6 +37,11 @@
                     </ul>
                     <ul class="navbar-nav">
                         {% if app.user %}
+                            {% if app.user.prenom %}
+                                <li class="nav-item"><span class="navbar-text d-block">Compte de {{ app.user.prenom }}</span></li>
+                            {% else %}
+                                <li class="nav-item"><span class="navbar-text d-block">Mon compte</span></li> 
+                            {% endif %}
                             {# _logout_main : route créée par Symfony (logout dans security.yaml ) #}
                             <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}">Déconnexion</a></li>
                         {% else %}
