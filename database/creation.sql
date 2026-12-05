@@ -1,5 +1,5 @@
 SET NAMES utf8mb4;
-DROP TABLE IF EXISTS avis, suivi, commande, plat_allergene, menu_plat, image, menu, utilisateur, allergene, plat, horaire, regime, theme, role;
+DROP TABLE IF EXISTS reset_password_request, avis, suivi, commande, plat_allergene, menu_plat, image, menu, utilisateur, allergene, plat, horaire, regime, theme, role;
 CREATE TABLE role(
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR (255) NOT NULL UNIQUE CHECK (nom IN ('ROLE_ADMIN', 'ROLE_EMPLOYE', 'ROLE_UTILISATEUR'))
@@ -125,3 +125,13 @@ CREATE TABLE plat_allergene(
     FOREIGN KEY(plat_id) REFERENCES plat(id) ON DELETE CASCADE,
     FOREIGN KEY(allergene_id) REFERENCES allergene(id) ON DELETE CASCADE
 )  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE reset_password_request(
+    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    selector VARCHAR(20) NOT NULL,
+    hashed_token VARCHAR(100) NOT NULL,
+    requested_at DATETIME NOT NULL,
+    expires_at DATETIME NOT NULL,
+    utilisateur_id INT NOT NULL,
+    FOREIGN KEY(utilisateur_id) REFERENCES utilisateur(id)
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

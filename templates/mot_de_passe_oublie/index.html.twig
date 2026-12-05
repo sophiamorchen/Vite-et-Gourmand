@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublié - {{ parent() }} {% endblock %}
+
+{% block body %}
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <h1 class="mb-4">Mot de passe oublié</h1>
+                    <p>Remplissez le champ ci-dessous avec votre adresse email (celle que vous avez utilisée pour vous connecter à votre compte). On vous envoie un lien pour choisir un nouveau mot de passe.</p>
+
+                    {{ form_start(form) }}  {# <form method="post" #}
+                    {{ form_widget(form) }} {#  tous les champs + leurs labels #}
+                    <button type="submit" class="btn btn-primary">Recevoir mon lien</button>
+                    {{ form_end(form) }} {#  </form> #}
+                </div>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

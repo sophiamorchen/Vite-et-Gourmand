@@ -61,9 +61,11 @@ final class InscriptionController extends AbstractController
                 $this->addFlash('warning', "Nous sommes navrés, votre mail de bienvenue n'a pas pu être envoyé.");
             }
 
-            $this->addFlash('success', 'Inscription réussie.');
-            // Redirection vers l'accueil, code 303 ("voir une autre page", attendu par turbo)
-            return $this->redirectToRoute('app_home', [], Response::HTTP_SEE_OTHER);
+            $this->addFlash('success', 'Inscription réussie, vous pouvez maintenant vous connecter.');
+            // Redirection vers la page de connexion (compte créé, utilisateur pas encore connecté)
+            // 303 et pas 302 (défaut de redirectToRoute) : demandé par la doc Symfony UX Turbo après un formulaire réussi
+            // https://symfony.com/bundles/ux-turbo/current/index.html (section "Form Response Code Changes")
+            return $this->redirectToRoute('app_connexion', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('inscription/index.html.twig', [
