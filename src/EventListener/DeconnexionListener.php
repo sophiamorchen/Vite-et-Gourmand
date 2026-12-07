@@ -17,6 +17,7 @@ final class DeconnexionListener
     // Pour le voir : debug:event-dispatcher LogoutEvent --dispatcher=security.event_dispatcher.main
 
     // Symfony devine l'événement grâce au type du paramètre (LogoutEvent).
+    // voir vendor/symfony/security-http/Event/LogoutEvent.php
     // priority: -1 -> passe APRÈS SessionLogoutListener (priorité 0), qui vide la session :
     // sinon mon message flash serait effacé (chiffre plus grand = exécuté plus tôt, doc 7.4 event_dispatcher.rst)
     // SessionLogoutListener : vendor/symfony/security-http/EventListener/SessionLogoutListener.php,
