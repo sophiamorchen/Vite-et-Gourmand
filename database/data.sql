@@ -101,14 +101,25 @@ INSERT INTO plat_allergene (plat_id, allergene_id ) VALUES
     (19, 1), (19, 4), (19, 5);
 
 INSERT INTO image (chemin_img, menu_id) VALUES
-    ('uploads/menus/paques-1.jpg', 1),
-    ('uploads/menus/paques-2.jpg', 1),
-    ('uploads/menus/marche-1.jpg', 2),
-    ('uploads/menus/noel-1.jpg', 3),
-    ('uploads/menus/noel-2.jpg', 3),
-    ('uploads/menus/reception-1.jpg', 4),
-    ('uploads/menus/vegan-1.jpg', 5),
-    ('uploads/menus/sans-gluten-1.jpg', 6);
+    ('uploads/menus/paques-1.webp', 1),
+    ('uploads/menus/paques-2.webp', 1),
+    ('uploads/menus/marche-1.webp', 2),
+    ('uploads/menus/noel-1.webp', 3),
+    ('uploads/menus/noel-2.webp', 3),
+    ('uploads/menus/reception-1.webp', 4),
+    ('uploads/menus/vegan-1.webp', 5),
+    ('uploads/menus/sans-gluten-1.webp', 6),
+    ('uploads/menus/paques-3.webp', 1),
+    ('uploads/menus/marche-2.webp', 2),
+    ('uploads/menus/marche-3.webp', 2),
+    ('uploads/menus/noel-3.webp', 3),
+    ('uploads/menus/reception-2.webp', 4),
+    ('uploads/menus/reception-3.webp', 4),
+    ('uploads/menus/vegan-2.webp', 5),
+    ('uploads/menus/vegan-3.webp', 5),
+    ('uploads/menus/sans-gluten-2.webp', 6),
+    ('uploads/menus/sans-gluten-3.webp', 6);
+
 
 INSERT INTO commande (numero, adresse_livraison, ville_livraison, date_commande,
     date_prestation, heure_livraison, nb_personnes, prix_menu, prix_livraison,
