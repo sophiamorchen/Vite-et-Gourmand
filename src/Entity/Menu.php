@@ -52,6 +52,8 @@ class Menu
      * @var Collection<int, Image>
      */
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'menu', orphanRemoval: true)]
+    // orderby = tri a chaque requête , la plus ancienne = le plus petit id = la grande photo 
+    #[ORM\OrderBy(['id' => 'ASC'])]
     private Collection $images;
 
     public function __construct()
