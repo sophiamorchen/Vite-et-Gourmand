@@ -61,18 +61,18 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, rol
 
 INSERT INTO menu (titre, description, prix, stock, nb_personne_minimum, conditions, theme_id, regime_id) VALUES
     ('de Pâques', 'Un repas de printemps pour fêter Pâques
-en famille.', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 280.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 2, 3),
-    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 35.00, 5, 4, 'Commande au minimum 7 jours avant la prestation.
+    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 140.00, 5, 4, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 1),
     ('de Noël', 'Un repas exceptionnel pour fêter Noël
-en famille.', 45.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 270.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 1, 3),
-    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 30.00, 9 , 20, 'Commande au minimum 7 jours avant la prestation.
+    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 600.00, 9 , 20, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 4, 3),
-    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 180.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 2),
-    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 210.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 4);
 
 INSERT INTO menu_plat(menu_id, plat_id) VALUES
@@ -114,7 +114,7 @@ INSERT INTO commande (numero, adresse_livraison, ville_livraison, date_commande,
     date_prestation, heure_livraison, nb_personnes, prix_menu, prix_livraison,
     statut, pret_materiel, restitution_materiel, menu_id, utilisateur_id) VALUES
     ('VG-7K3M9Q2X', '12 rue Sainte-Catherine', 'Bordeaux', '2026-03-20 10:15:00',
-     '2026-04-05', '12:00:00', 8, 35.00, 0.00,
+     '2026-04-05', '12:00:00', 8, 280.00, 0.00,
      'terminée', FALSE, NULL, 1, 2);
 
 INSERT INTO suivi (statut, date_heure, commande_id) VALUES
@@ -134,11 +134,11 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, cod
     ('Rita', 'Panfre', 'Bordeaux', '0600000005', 'rita.panfre@test.fr', 'password_test', '33000', '8 rue de la berge', 3);
 
 INSERT INTO commande (adresse_livraison, date_commande, date_prestation, heure_livraison, prix_menu, prix_livraison, ville_livraison, nb_personnes, numero, statut, pret_materiel, restitution_materiel, mode_contact, menu_id, utilisateur_id) VALUES
-    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 35.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
-    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 35.00, 00.00, 'Bordeaux', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
-    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 45.00, 00.00, 'Bordeaux', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 30.00, 00.00, 'Bordeaux', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 35.00, 00.00, 'Bordeaux', 8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
+    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 280.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
+    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 140.00, 00.00, 'Bordeaux', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
+    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 270.00, 00.00, 'Bordeaux', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 600.00, 00.00, 'Bordeaux', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 240.00, 00.00, 'Bordeaux', 8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
 
 INSERT INTO avis (description, note, statut, commande_id) VALUES
     ('Très bon repas de Pâques, l''agneau était délicieux. Un peu de retard à la livraison.', 4, 'validé',  (SELECT id FROM commande WHERE numero = 'VG-6Z3M9Q2X')),
