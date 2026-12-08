@@ -13,7 +13,7 @@ INSERT INTO theme (nom) VALUES
 INSERT INTO regime (nom) VALUES
     ('Végétarien'),
     ('Végan'),
-    ('Classique'),
+    ('Sans restrictions'),
     ('Sans gluten');
 
 INSERT INTO horaire (jour, heure_ouverture, heure_fermeture) VALUES
