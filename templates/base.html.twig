@@ -37,6 +37,11 @@
                     </ul>
                     <ul class="navbar-nav">
                         {% if app.user %}
+                            {% if app.user.prenom %}
+                                <li class="nav-item"><span class="navbar-text d-block">Compte de {{ app.user.prenom }}</span></li>
+                            {% else %}
+                                <li class="nav-item"><span class="navbar-text d-block">Mon compte</span></li> 
+                            {% endif %}
                             {# _logout_main : route créée par Symfony (logout dans security.yaml ) #}
                             <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}">Déconnexion</a></li>
                         {% else %}
@@ -69,13 +74,20 @@
                     <div class="col-md text-center text-md-start mb-3 mb-md-0">
                         <h2 class="h6 fw-bold">Horaires</h2>
                         <ul class="list-unstyled mb-0">
-                            <li>Lundi : fermé</li>
-                            <li>Mardi : 9h00 – 18h00</li>
-                            <li>Mercredi : 9h00 – 18h00</li>
-                            <li>Jeudi : 9h00 – 18h00</li>
-                            <li>Vendredi : 9h00 – 19h00</li>
-                            <li>Samedi : 9h00 – 19h00</li>
-                            <li>Dimanche : 10h00 – 14h00</li>
+                            {# horaires() : fonction twig de src/Twig/HoraireExtension.php #}
+                            {% for horaire in horaires() %}
+                                <li>
+                                    {# text-capitalize (BS) : l = L #}
+                                    <span class="text-capitalize">{{ horaire.jour }}</span>:
+                                    {# |date avec null afficherait l'heure actuelle (doc twig) , je teste avant #}
+                                    {% if horaire.heureOuverture is null %}
+                                        fermé
+                                    {% else %}
+                                        {# H\\hi > 08h00 : \\ devant h pour afficher la lettre h #}
+                                        {{ horaire.heureOuverture|date('H\\hi') }} - {{ horaire.heureFermeture|date('H\\hi') }}
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
                         </ul>
                     </div>
                     {# col-md-auto : dès md (768 px), largeur du contenu, à droite ; en dessous, pleine largeur, sous les horaires  #}

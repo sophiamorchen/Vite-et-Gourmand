@@ -65,6 +65,7 @@ CREATE TABLE menu(
 CREATE TABLE image(
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, 
     chemin_img VARCHAR(255) NOT NULL,
+    texte_alt VARCHAR(255) NOT NULL,
     menu_id INT NOT NULL,
     FOREIGN KEY(menu_id) REFERENCES menu(id) ON DELETE CASCADE
 )  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

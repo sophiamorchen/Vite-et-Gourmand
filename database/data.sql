@@ -13,7 +13,7 @@ INSERT INTO theme (nom) VALUES
 INSERT INTO regime (nom) VALUES
     ('Végétarien'),
     ('Végan'),
-    ('Classique'),
+    ('Sans restrictions'),
     ('Sans gluten');
 
 INSERT INTO horaire (jour, heure_ouverture, heure_fermeture) VALUES
@@ -61,18 +61,18 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, rol
 
 INSERT INTO menu (titre, description, prix, stock, nb_personne_minimum, conditions, theme_id, regime_id) VALUES
     ('de Pâques', 'Un repas de printemps pour fêter Pâques
-en famille.', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 280.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 2, 3),
-    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 35.00, 5, 4, 'Commande au minimum 7 jours avant la prestation.
+    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 140.00, 5, 4, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 1),
     ('de Noël', 'Un repas exceptionnel pour fêter Noël
-en famille.', 45.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 270.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 1, 3),
-    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 30.00, 9 , 20, 'Commande au minimum 7 jours avant la prestation.
+    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 600.00, 9 , 20, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 4, 3),
-    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 180.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 2),
-    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 35.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 210.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 4);
 
 INSERT INTO menu_plat(menu_id, plat_id) VALUES
@@ -100,21 +100,32 @@ INSERT INTO plat_allergene (plat_id, allergene_id ) VALUES
     (18, 2), (18, 5),
     (19, 1), (19, 4), (19, 5);
 
-INSERT INTO image (chemin_img, menu_id) VALUES
-    ('uploads/menus/paques-1.jpg', 1),
-    ('uploads/menus/paques-2.jpg', 1),
-    ('uploads/menus/marche-1.jpg', 2),
-    ('uploads/menus/noel-1.jpg', 3),
-    ('uploads/menus/noel-2.jpg', 3),
-    ('uploads/menus/reception-1.jpg', 4),
-    ('uploads/menus/vegan-1.jpg', 5),
-    ('uploads/menus/sans-gluten-1.jpg', 6);
+INSERT INTO image (chemin_img, texte_alt, menu_id) VALUES
+    ('uploads/menus/paques-1.webp', 'Table de Pâques dressée avec une nappe en dentelle, des œufs teints, une brioche glacée et une bougie dorée', 1),
+    ('uploads/menus/paques-2.webp', 'Œufs mimosa garnis d''aneth, présentés sur un plateau en bois', 1),
+    ('uploads/menus/marche-1.webp', 'Mains tenant un bol de pommes de terre, entouré de légumes frais : tomates cerises, poivrons, maïs, oignons et piments', 2),
+    ('uploads/menus/noel-1.webp', 'Table de Noël avec un gâteau blanc à étages décoré de grenade, une volaille rôtie et des branches de sapin', 3),
+    ('uploads/menus/noel-2.webp', 'Huîtres sur glace pilée, accompagnées de citron et de sauce à l''échalote', 3),
+    ('uploads/menus/reception-1.webp', 'Buffet de réception avec une salade crémeuse au persil, des petits pains et des croquettes', 4),
+    ('uploads/menus/vegan-1.webp', 'Table de mezzés avec dattes, olives, amandes, crème de noix', 5),
+    ('uploads/menus/sans-gluten-1.webp', 'Dorade grillée entière, servie avec citron grillé, poivrons, courgettes et champignons', 6),
+    ('uploads/menus/paques-3.webp', 'Gâteau blanc décoré d''un nid en chocolat garni d''œufs bleus', 1),
+    ('uploads/menus/marche-2.webp', 'Velouté de potiron parsemé de graines de courge, servi devant un demi-potiron', 2),
+    ('uploads/menus/marche-3.webp', 'Tarte aux pommes en fines lamelles, décorée de myrtilles et d''un physalis', 2),
+    ('uploads/menus/noel-3.webp', 'Bûche roulée au chocolat posée sur un rondin de bois, avec des branches de sapin', 3),
+    ('uploads/menus/reception-2.webp', 'Tartelettes salées gratinées sur une planche en bois', 4),
+    ('uploads/menus/reception-3.webp', 'Pièce montée en choux décorée de fleurs en sucre et de feuilles d''or', 4),
+    ('uploads/menus/vegan-2.webp', 'Houmous garni de pois chiches, de coriandre et d''un filet d''huile d''olive', 5),
+    ('uploads/menus/vegan-3.webp', 'Mousse au chocolat en verrine, décorée de copeaux de chocolat', 5),
+    ('uploads/menus/sans-gluten-2.webp', 'Velouté de potiron parsemé de graines de courge, servi devant un demi-potiron', 6),
+    ('uploads/menus/sans-gluten-3.webp', 'Brownies au chocolat empilés, surmontés de framboises', 6);
+
 
 INSERT INTO commande (numero, adresse_livraison, ville_livraison, date_commande,
     date_prestation, heure_livraison, nb_personnes, prix_menu, prix_livraison,
     statut, pret_materiel, restitution_materiel, menu_id, utilisateur_id) VALUES
     ('VG-7K3M9Q2X', '12 rue Sainte-Catherine', 'Bordeaux', '2026-03-20 10:15:00',
-     '2026-04-05', '12:00:00', 8, 35.00, 0.00,
+     '2026-04-05', '12:00:00', 8, 280.00, 0.00,
      'terminée', FALSE, NULL, 1, 2);
 
 INSERT INTO suivi (statut, date_heure, commande_id) VALUES
@@ -134,11 +145,11 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, cod
     ('Rita', 'Panfre', 'Bordeaux', '0600000005', 'rita.panfre@test.fr', 'password_test', '33000', '8 rue de la berge', 3);
 
 INSERT INTO commande (adresse_livraison, date_commande, date_prestation, heure_livraison, prix_menu, prix_livraison, ville_livraison, nb_personnes, numero, statut, pret_materiel, restitution_materiel, mode_contact, menu_id, utilisateur_id) VALUES
-    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 35.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
-    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 35.00, 00.00, 'Bordeaux', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
-    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 45.00, 00.00, 'Bordeaux', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 30.00, 00.00, 'Bordeaux', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 35.00, 00.00, 'Bordeaux', 8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
+    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 280.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
+    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 140.00, 00.00, 'Bordeaux', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
+    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 270.00, 00.00, 'Bordeaux', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 600.00, 00.00, 'Bordeaux', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 240.00, 00.00, 'Bordeaux', 8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
 
 INSERT INTO avis (description, note, statut, commande_id) VALUES
     ('Très bon repas de Pâques, l''agneau était délicieux. Un peu de retard à la livraison.', 4, 'validé',  (SELECT id FROM commande WHERE numero = 'VG-6Z3M9Q2X')),
