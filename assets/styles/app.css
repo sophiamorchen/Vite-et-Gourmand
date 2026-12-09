@@ -114,6 +114,15 @@ font-face : définit la police du site, chargée par mon site
     border: 1px solid var(--vg-dark);
 }
 
+
+/*---------------------PAGE MENUS------------------------------*/
+.vg-card-img {
+    /* aspect ratio = définit le rapport largeur/hauteur désiré*/
+    /* cover = photo remplit le cadre sans être déformée + ce qui dépasse est coupé */
+    aspect-ratio: 330 / 232;
+    object-fit: cover;
+}
+
 /*---------------------FOOTER------------------------------*/
 
 .vg-footer {

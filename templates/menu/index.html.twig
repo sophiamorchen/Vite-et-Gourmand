@@ -11,6 +11,12 @@
                     <div class="col-md-4">
                         <div class="card h-100 bg-white">
                             <div class="d-flex flex-column card-body align-items-center">
+                                {# set = ranger dans une variable : la 1ere image du menu (plus petit $id grâce à OrderBy) #}
+                                {% set image = menu.images|first %}
+                                {% if image %}
+                                    <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded mb-4 vg-card-img">
+                                {% endif %}
+                                {# asset() : fabrique l'adresse /uploads/menus/... à partir du chemin en base #}
                                 <h2 class="card-title h5 fw-bold mb-4">Menu {{ menu.titre }}</h2>
                                 <p>{{ menu.description }}</p>
                                
