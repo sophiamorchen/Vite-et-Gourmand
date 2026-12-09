@@ -100,25 +100,25 @@ INSERT INTO plat_allergene (plat_id, allergene_id ) VALUES
     (18, 2), (18, 5),
     (19, 1), (19, 4), (19, 5);
 
-INSERT INTO image (chemin_img, menu_id) VALUES
-    ('uploads/menus/paques-1.webp', 1),
-    ('uploads/menus/paques-2.webp', 1),
-    ('uploads/menus/marche-1.webp', 2),
-    ('uploads/menus/noel-1.webp', 3),
-    ('uploads/menus/noel-2.webp', 3),
-    ('uploads/menus/reception-1.webp', 4),
-    ('uploads/menus/vegan-1.webp', 5),
-    ('uploads/menus/sans-gluten-1.webp', 6),
-    ('uploads/menus/paques-3.webp', 1),
-    ('uploads/menus/marche-2.webp', 2),
-    ('uploads/menus/marche-3.webp', 2),
-    ('uploads/menus/noel-3.webp', 3),
-    ('uploads/menus/reception-2.webp', 4),
-    ('uploads/menus/reception-3.webp', 4),
-    ('uploads/menus/vegan-2.webp', 5),
-    ('uploads/menus/vegan-3.webp', 5),
-    ('uploads/menus/sans-gluten-2.webp', 6),
-    ('uploads/menus/sans-gluten-3.webp', 6);
+INSERT INTO image (chemin_img, texte_alt, menu_id) VALUES
+    ('uploads/menus/paques-1.webp', 'Table de Pâques dressée avec une nappe en dentelle, des œufs teints, une brioche glacée et une bougie dorée', 1),
+    ('uploads/menus/paques-2.webp', 'Œufs mimosa garnis d''aneth, présentés sur un plateau en bois', 1),
+    ('uploads/menus/marche-1.webp', 'Mains tenant un bol de pommes de terre, entouré de légumes frais : tomates cerises, poivrons, maïs, oignons et piments', 2),
+    ('uploads/menus/noel-1.webp', 'Table de Noël avec un gâteau blanc à étages décoré de grenade, une volaille rôtie et des branches de sapin', 3),
+    ('uploads/menus/noel-2.webp', 'Huîtres sur glace pilée, accompagnées de citron et de sauce à l''échalote', 3),
+    ('uploads/menus/reception-1.webp', 'Buffet de réception avec une salade crémeuse au persil, des petits pains et des croquettes', 4),
+    ('uploads/menus/vegan-1.webp', 'Table de mezzés avec dattes, olives, amandes, crème de noix', 5),
+    ('uploads/menus/sans-gluten-1.webp', 'Dorade grillée entière, servie avec citron grillé, poivrons, courgettes et champignons', 6),
+    ('uploads/menus/paques-3.webp', 'Gâteau blanc décoré d''un nid en chocolat garni d''œufs bleus', 1),
+    ('uploads/menus/marche-2.webp', 'Velouté de potiron parsemé de graines de courge, servi devant un demi-potiron', 2),
+    ('uploads/menus/marche-3.webp', 'Tarte aux pommes en fines lamelles, décorée de myrtilles et d''un physalis', 2),
+    ('uploads/menus/noel-3.webp', 'Bûche roulée au chocolat posée sur un rondin de bois, avec des branches de sapin', 3),
+    ('uploads/menus/reception-2.webp', 'Tartelettes salées gratinées sur une planche en bois', 4),
+    ('uploads/menus/reception-3.webp', 'Pièce montée en choux décorée de fleurs en sucre et de feuilles d''or', 4),
+    ('uploads/menus/vegan-2.webp', 'Houmous garni de pois chiches, de coriandre et d''un filet d''huile d''olive', 5),
+    ('uploads/menus/vegan-3.webp', 'Mousse au chocolat en verrine, décorée de copeaux de chocolat', 5),
+    ('uploads/menus/sans-gluten-2.webp', 'Velouté de potiron parsemé de graines de courge, servi devant un demi-potiron', 6),
+    ('uploads/menus/sans-gluten-3.webp', 'Brownies au chocolat empilés, surmontés de framboises', 6);
 
 
 INSERT INTO commande (numero, adresse_livraison, ville_livraison, date_commande,
