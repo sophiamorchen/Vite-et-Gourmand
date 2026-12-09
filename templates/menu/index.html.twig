@@ -21,7 +21,7 @@
                                 <p>{{ menu.description }}</p>
                                
                                 <p>Minimum {{ menu.nbPersonneMinimum }} personnes : <span class="fw-bold">{{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€ </span></p>
-                                <a href="#" class="btn btn-primary mt-auto">Voir le détail</a>
+                                <a href="{{ path('app_menu_detail', {id: menu.id}) }}" class="btn btn-primary mt-auto">Voir le détail</a>
                             </div>
                         </div>
                     </div>

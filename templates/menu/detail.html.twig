@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détail du menu - {{ parent() }} {% endblock %}
+
+{% block body %}
+
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            {# titre du menu chargé par symfo à partir du {id} de l'URL #}
+            <h1>Menu {{ menu.titre }}</h1>
+        </div>
+    </section>
+
+{% endblock %}
