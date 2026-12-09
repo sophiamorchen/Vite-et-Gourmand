@@ -4,9 +4,29 @@
 {% block body %}
 
     <section class="py-5">
-        <div class="container-fluid vg-container">
+        <div class="container-fluid vg-container text-center ">
             {# titre du menu chargé par symfo à partir du {id} de l'URL #}
-            <h1>Menu {{ menu.titre }}</h1>
+            <h1 class="mb-5">Menu {{ menu.titre }}</h1>
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <h2 class="h5 fw-bold text-uppercase">Description du menu</h2>
+                    <p>{{ menu.description }}</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
+                {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
+                {% for positionImg in [1, 0, 2] %}
+                    {#  ?? null : si la photo n'existe pas (moins de 3 photos), image vaut null  #}
+                    {% set image = menu.images[positionImg] ?? null %}
+                    {% if image %}
+                        {# col-md-4 : 3 photos par ligne dès 768px, une par ligne sur téléphone #}
+                        <div class="col-md-4">
+                            <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded vg-card-img">
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
         </div>
     </section>
 
