@@ -7,12 +7,14 @@
         <div class="container-fluid vg-container text-center">
             {# titre du menu chargé par symfo à partir du {id} de l'URL #}
             <h1 class="mb-5">Menu {{ menu.titre }}</h1>
+            {# Bloc 1 #} 
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8">
                     <h2 class="h5 fw-bold text-uppercase">Description du menu</h2>
                     <p>{{ menu.description }}</p>
                 </div>
             </div>
+            {# Bloc 2 #} 
             <div class="row g-4 m-5">
                 {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
                 {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
@@ -27,6 +29,7 @@
                     {% endif %}
                 {% endfor %}
             </div>
+            {# Bloc 3 #} 
             <div class="row align-items-center p-2 m-md-5 bg-white rounded">
                 <div class="col-md-6 text-md-start">
                     <p>
@@ -39,6 +42,40 @@
                 <div class="col-md-6 text-md-end">
                     <p><span class="fs-3 fw-bold"> {{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€</span> pour {{ menu.nbPersonneMinimum }} personnes</p>
                 </div>
+            </div>
+            {# Bloc 4 #} 
+            <h2 class="h5 fw-bold text-uppercase mb-4">Composition du menu</h2>
+            <div class="row g-4">
+                {# carte = valeur de plat.type dans la base ; nomCarte = titre affiché #}
+                {% for carte, nomCarte in {'entrée': 'Entrée', 'plat': 'Plat', 'dessert': 'Dessert'} %}
+                    <div class="col-md-4">
+                        <div class="card h-100 bg-white">
+                            <div class="card-body text-start">
+                                <h3 class="h5 fw-bold">{{ nomCarte }}</h3>
+                                <hr>
+                                <ul class="list-unstyled">
+                                    {% for plat in menu.plats %}
+                                        {# on ne regarde que les plats de la carte en cours #} 
+                                        {% if plat.type == carte %}
+                                            <li class="mb-3">
+                                                <p class="fw-semibold">{{ plat.nom }}</p>
+                                                <p class="small mb-0">Allergène :
+                                                    {% for allergene in plat.allergenes %}
+                                                        {# loop.last = vrai au dernier tour => pas de virgule #}
+                                                        {{ allergene.nom }}{% if not loop.last %}, {% endif %}
+                                                    {% else %}
+                                                        aucun
+                                                    {% endfor %}
+                                                </p>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                {% endfor %}
             </div>
         </div>
     </section>
