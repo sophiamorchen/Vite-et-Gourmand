@@ -4,7 +4,7 @@
 {% block body %}
 
     <section class="py-5">
-        <div class="container-fluid vg-container text-center ">
+        <div class="container-fluid vg-container text-center">
             {# titre du menu chargé par symfo à partir du {id} de l'URL #}
             <h1 class="mb-5">Menu {{ menu.titre }}</h1>
             <div class="row justify-content-center mb-5">
@@ -13,7 +13,7 @@
                     <p>{{ menu.description }}</p>
                 </div>
             </div>
-            <div class="row g-4">
+            <div class="row g-4 m-5">
                 {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
                 {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
                 {% for positionImg in [1, 0, 2] %}
@@ -26,6 +26,19 @@
                         </div>
                     {% endif %}
                 {% endfor %}
+            </div>
+            <div class="row align-items-center p-2 m-md-5 bg-white rounded">
+                <div class="col-md-6 text-md-start">
+                    <p>
+                        <span class="badge vg-etiquette">Thème - {{ menu.theme.nom }}</span>
+                        <span class="badge vg-etiquette">Régime - {{ menu.regime.nom }}</span>
+                        <span class="badge vg-etiquette">Minimum - {{ menu.nbPersonneMinimum }} personnes</span>
+                    </p>
+                    <p>Commandes encore possibles : {{ menu.stock }}</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><span class="fs-3 fw-bold"> {{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€</span> pour {{ menu.nbPersonneMinimum }} personnes</p>
+                </div>
             </div>
         </div>
     </section>

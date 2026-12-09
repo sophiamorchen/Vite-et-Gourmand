@@ -123,6 +123,14 @@ font-face : définit la police du site, chargée par mon site
     object-fit: cover;
 }
 
+/* étiquettes : thème - regime - minimum */
+.vg-etiquette {
+    background-color: var(--vg-secondary);
+    /* texte par defaut : blanc (pb RGAA) */
+    --bs-badge-color: var(--vg-very-dark);
+
+}
+
 
 /*---------------------FOOTER------------------------------*/
 
