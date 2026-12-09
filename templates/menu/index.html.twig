@@ -3,8 +3,31 @@
 {% block title %}Menus - {{ parent() }}{% endblock %}
 
 {% block body %}
-    <div class="container-fluid vg-container py-4">
-        <h1>Menus</h1>
-        <p>Page en construction.</p>
-    </div>
+    <section class="py-5">
+        <div class="container-fluid vg-container text-center">
+            <h1 class="mb-5">Nos menus</h1>
+            <div class="row g-5">
+                {% for menu in menus %}
+                    <div class="col-md-4">
+                        <div class="card h-100 bg-white">
+                            <div class="d-flex flex-column card-body align-items-center">
+                                {# set = ranger dans une variable : la 1ere image du menu (plus petit $id grâce à OrderBy) #}
+                                {% set image = menu.images|first %}
+                                {% if image %}
+                                    <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded mb-4 vg-card-img">
+                                {% endif %}
+                                {# asset() : fabrique l'adresse /uploads/menus/... à partir du chemin en base #}
+                                <h2 class="card-title h5 fw-bold mb-4">Menu {{ menu.titre }}</h2>
+                                <p>{{ menu.description }}</p>
+                               
+                                <p>Minimum {{ menu.nbPersonneMinimum }} personnes : <span class="fw-bold">{{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€ </span></p>
+                                <a href="{{ path('app_menu_detail', {id: menu.id}) }}" class="btn btn-primary mt-auto">Voir le détail</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
 {% endblock %}

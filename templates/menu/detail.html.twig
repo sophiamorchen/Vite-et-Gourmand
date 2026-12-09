@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détail du menu - {{ parent() }} {% endblock %}
+
+{% block body %}
+
+    <section class="py-5">
+        <div class="container-fluid vg-container text-center">
+            {# titre du menu chargé par symfo à partir du {id} de l'URL #}
+            <h1 class="mb-5">Menu {{ menu.titre }}</h1>
+            {# Bloc 1 Description du menu #} 
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <h2 class="h5 fw-bold text-uppercase">Description du menu</h2>
+                    <p>{{ menu.description }}</p>
+                </div>
+            </div>
+            {# Bloc 2 Images du menu #} 
+            <div class="row g-4 m-5">
+                {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
+                {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
+                {% for positionImg in [1, 0, 2] %}
+                    {#  ?? null : si la photo n'existe pas (moins de 3 photos), image vaut null  #}
+                    {% set image = menu.images[positionImg] ?? null %}
+                    {% if image %}
+                        {# col-md-4 : 3 photos par ligne dès 768px, une par ligne sur téléphone #}
+                        <div class="col-md-4">
+                            <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded vg-card-img">
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {# Bloc 3 Étiquettes + prix total #} 
+            <div class="row align-items-center p-2 m-md-5 bg-white rounded">
+                <div class="col-md-6 text-md-start">
+                    <p>
+                        <span class="badge vg-etiquette">Thème - {{ menu.theme.nom }}</span>
+                        <span class="badge vg-etiquette">Régime - {{ menu.regime.nom }}</span>
+                        <span class="badge vg-etiquette">Minimum - {{ menu.nbPersonneMinimum }} personnes</span>
+                    </p>
+                    <p>Commandes encore possibles : {{ menu.stock }}</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><span class="fs-3 fw-bold"> {{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€</span> pour {{ menu.nbPersonneMinimum }} personnes</p>
+                </div>
+            </div>
+            {# Bloc 4 Cards du menus #} 
+            <h2 class="h5 fw-bold text-uppercase mb-4">Composition du menu</h2>
+            <div class="row g-4">
+                {# carte = valeur de plat.type dans la base ; nomCarte = titre affiché #}
+                {% for carte, nomCarte in {'entrée': 'Entrée', 'plat': 'Plat', 'dessert': 'Dessert'} %}
+                    <div class="col-md-4">
+                        <div class="card h-100 bg-white">
+                            <div class="card-body text-start">
+                                <h3 class="h5 fw-bold">{{ nomCarte }}</h3>
+                                <hr>
+                                <ul class="list-unstyled">
+                                    {% for plat in menu.plats %}
+                                        {# on ne regarde que les plats de la carte en cours #} 
+                                        {% if plat.type == carte %}
+                                            <li class="mb-3">
+                                                <p class="fw-semibold">{{ plat.nom }}</p>
+                                                <p class="small mb-0">Allergène :
+                                                    {% for allergene in plat.allergenes %}
+                                                        {# loop.last = vrai au dernier tour => pas de virgule #}
+                                                        {{ allergene.nom }}{% if not loop.last %}, {% endif %}
+                                                    {% else %}
+                                                        aucun
+                                                    {% endfor %}
+                                                </p>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+            {# Bloc 5 Conditions du menu #}
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-8">
+                    <div class="vg-conditions rounded p-4">
+                        <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
+                            {# bootstrap icons : SVG - Scalable Vector Graphics -> instructions de dessin , le nav dessine le dessin lui meme. Reste net à chaque taille - léger, idéal pour les logos & icônes - current-color = color du texte autour#}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+                            </svg>
+                            <h2 class="h5 fw-bold mb-0">Conditions à lire avant de commander</h2>
+                        </div>
+                        <p class="mb-0">{{ menu.conditions|nl2br }}</p> 
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5">
+                <a href="#" class="btn btn-primary btn-lg px-5">Commander ce menu</a>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
