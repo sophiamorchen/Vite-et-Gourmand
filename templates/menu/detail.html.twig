@@ -7,14 +7,14 @@
         <div class="container-fluid vg-container text-center">
             {# titre du menu chargé par symfo à partir du {id} de l'URL #}
             <h1 class="mb-5">Menu {{ menu.titre }}</h1>
-            {# Bloc 1 #} 
+            {# Bloc 1 Description du menu #} 
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8">
                     <h2 class="h5 fw-bold text-uppercase">Description du menu</h2>
                     <p>{{ menu.description }}</p>
                 </div>
             </div>
-            {# Bloc 2 #} 
+            {# Bloc 2 Images du menu #} 
             <div class="row g-4 m-5">
                 {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
                 {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
@@ -29,7 +29,7 @@
                     {% endif %}
                 {% endfor %}
             </div>
-            {# Bloc 3 #} 
+            {# Bloc 3 Étiquettes + prix total #} 
             <div class="row align-items-center p-2 m-md-5 bg-white rounded">
                 <div class="col-md-6 text-md-start">
                     <p>
@@ -43,7 +43,7 @@
                     <p><span class="fs-3 fw-bold"> {{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€</span> pour {{ menu.nbPersonneMinimum }} personnes</p>
                 </div>
             </div>
-            {# Bloc 4 #} 
+            {# Bloc 4 Cards du menus #} 
             <h2 class="h5 fw-bold text-uppercase mb-4">Composition du menu</h2>
             <div class="row g-4">
                 {# carte = valeur de plat.type dans la base ; nomCarte = titre affiché #}
@@ -76,6 +76,22 @@
                     </div>
 
                 {% endfor %}
+            </div>
+            {# Bloc 5 Conditions du menu #}
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-8">
+                    <div class="vg-conditions rounded p-4">
+                        <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
+                            {# bootstrap icons : SVG - Scalable Vector Graphics -> instructions de dessin , le nav dessine le dessin lui meme. Reste net à chaque taille - léger, idéal pour les logos & icônes - current-color = color du texte autour#}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+                            </svg>
+                            <h2 class="h5 fw-bold mb-0">Conditions à lire avant de commander</h2>
+                        </div>
+                        <p class="mb-0">{{ menu.conditions|nl2br }}</p> 
+                    </div>
+                </div>
             </div>
         </div>
     </section>

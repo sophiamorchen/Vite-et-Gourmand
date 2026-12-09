@@ -25,6 +25,8 @@ font-face : définit la police du site, chargée par mon site
     --vg-very-dark: #231C19;
     /* fond de page : */
     --vg-beige: #F7F3EC;
+    /* fond rose des conditions importantes (menu détaillé) */
+    --vg-rose: #efd6c8;
 
     /* variables bootstrap -> même nom, nouvelles valeurs */
     --bs-body-bg: var(--vg-beige);
@@ -128,9 +130,13 @@ font-face : définit la police du site, chargée par mon site
     background-color: var(--vg-secondary);
     /* texte par defaut : blanc (pb RGAA) */
     --bs-badge-color: var(--vg-very-dark);
-
 }
 
+/* Encadré à lire */
+.vg-conditions {
+    background-color: var(--vg-rose);
+    border: 3px solid var(--vg-primary);
+}
 
 /*---------------------FOOTER------------------------------*/
 
