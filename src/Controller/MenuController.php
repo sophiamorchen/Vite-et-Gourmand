@@ -22,11 +22,16 @@ final class MenuController extends AbstractController
         // query = lapartie de l'adresse après le ? 
         // get 'theme' = la valeur du champ name="theme"
         $themeId = $request->query->get('theme');
+        $regimeId = $request->query->get('regime');
         // critères de rech : vide au départ = tous les menus
         $criteres = [];
         // un thème choisi seulement si la valeur n'est ni absente (null) ni vide ("")
         if ($themeId !== null && $themeId !== '') {
             $criteres['theme'] = $themeId;
+        }
+        // idem pour regime : 
+        if ($regimeId !== null && $regimeId !== '') {
+            $criteres['regime'] = $regimeId;
         }
         // [] = aucune condition (tous les menus - themes - regimes etc..)
         $menus = $menuRepository->findBy($criteres, ['id' => 'ASC']);
@@ -37,7 +42,8 @@ final class MenuController extends AbstractController
             'menus' => $menus,
             'themes' => $themes,
             'regimes' => $regimes,
-            'themeChoisi' => $themeId
+            'themeChoisi' => $themeId,
+            'regimeChoisi' => $regimeId
         ]);
     }
 

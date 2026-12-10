@@ -15,7 +15,7 @@
                         <select name="regime" id="filtre-regime" class="form-select">
                             <option value="">Tous les régimes</option>
                             {% for regime in regimes %}
-                                <option value="{{ regime.id }}">{{ regime.nom }}</option>
+                                <option value="{{ regime.id }}" {% if regime.id == regimeChoisi %}selected{% endif %}>{{ regime.nom }}</option>
                             {% endfor %}
                         </select>
                     </div>
