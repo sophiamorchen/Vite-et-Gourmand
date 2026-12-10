@@ -6,6 +6,48 @@
     <section class="py-5">
         <div class="container-fluid vg-container text-center">
             <h1 class="mb-5">Nos menus</h1>
+            {# GET = valeur de name part dans l'url #}
+            <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start">
+                <div class="row g-3">
+                    {# label for = id du champ : le lecteur d'écran lit le nom du champ #}
+                    <div class="col-lg">
+                        <label for="filtre-regime" class="form-label">Régime</label>
+                        <select name="regime" id="filtre-regime" class="form-select">
+                            <option value="">Tous les régimes</option>
+                            {% for regime in regimes %}
+                                <option value="{{ regime.id }}">{{ regime.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-theme" class="form-label">Thème</label>
+                        <select name="theme" id="filtre-theme" class="form-select">
+                            <option value="">Tous les thèmes</option>
+                            {% for theme in themes %}
+                                <option value="{{ theme.id }}">{{ theme.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-nb-personnes" class="form-label">Nombre de personnes</label>
+                        <input type="number" name="nbPersonnes" id="filtre-nb-personnes" min="1" placeholder="Ex: 4" class="form-control">
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-prix-min" class="form-label">Prix minimum (€)</label>
+                        <input type="number" name="prixMin" id="filtre-prix-min" min="0" placeholder="Ex: 100" class="form-control">
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-prix-max" class="form-label">Prix maximum (€)</label>
+                        <input type="number" name="prixMax" id="filtre-prix-max" min="0" placeholder="Ex: 400" class="form-control">
+                    </div>               
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary">Filtrer</button>
+                    <a href="{{ path('app_menus') }}" class="btn btn-outline-dark">Réinitialiser</a>
+                </div>
+            </form>
+
+
             <div class="row g-5">
                 {% for menu in menus %}
                     <div class="col-md-4">
