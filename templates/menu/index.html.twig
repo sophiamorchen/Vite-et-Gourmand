@@ -24,7 +24,7 @@
                         <select name="theme" id="filtre-theme" class="form-select">
                             <option value="">Tous les thèmes</option>
                             {% for theme in themes %}
-                                <option value="{{ theme.id }}">{{ theme.nom }}</option>
+                                <option value="{{ theme.id }}" {% if theme.id == themeChoisi %}selected{% endif %}>{{ theme.nom }}</option>
                             {% endfor %}
                         </select>
                     </div>

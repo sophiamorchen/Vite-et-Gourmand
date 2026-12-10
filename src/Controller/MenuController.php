@@ -22,7 +22,7 @@ final class MenuController extends AbstractController
         // query = lapartie de l'adresse après le ? 
         // get 'theme' = la valeur du champ name="theme"
         $themeId = $request->query->get('theme');
-        // critères de rech : vide au départ = tous lesm enus
+        // critères de rech : vide au départ = tous les menus
         $criteres = [];
         // un thème choisi seulement si la valeur n'est ni absente (null) ni vide ("")
         if ($themeId !== null && $themeId !== '') {
@@ -36,7 +36,8 @@ final class MenuController extends AbstractController
         return $this->render('menu/index.html.twig', [
             'menus' => $menus,
             'themes' => $themes,
-            'regimes' => $regimes
+            'regimes' => $regimes,
+            'themeChoisi' => $themeId
         ]);
     }
 
