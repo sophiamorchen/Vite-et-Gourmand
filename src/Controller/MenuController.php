@@ -9,17 +9,27 @@ use App\Repository\MenuRepository;
 use App\Repository\RegimeRepository;
 use App\Repository\ThemeRepository;
 use App\Entity\Menu;
+use Symfony\Component\HttpFoundation\Request;
 
 final class MenuController extends AbstractController
 {
     // L'attribut #[Route] relie l'URL donnée ("/menus") à cette méthode
     // si URL = "/menus" : appelle la methode index() du controleur MenuController
     #[Route('/menus', name: 'app_menus')]
-    public function index(MenuRepository $menuRepository, RegimeRepository $regimeRepository, ThemeRepository $themeRepository): Response
+    public function index(Request $request, MenuRepository $menuRepository, RegimeRepository $regimeRepository, ThemeRepository $themeRepository): Response
     // MenuRepository reçu en paramètre : Symfony le donne d'après son type (autowiring)
     {
+        // query = lapartie de l'adresse après le ? 
+        // get 'theme' = la valeur du champ name="theme"
+        $themeId = $request->query->get('theme');
+        // critères de rech : vide au départ = tous lesm enus
+        $criteres = [];
+        // un thème choisi seulement si la valeur n'est ni absente (null) ni vide ("")
+        if ($themeId !== null && $themeId !== '') {
+            $criteres['theme'] = $themeId;
+        }
         // [] = aucune condition (tous les menus - themes - regimes etc..)
-        $menus = $menuRepository->findBy([], ['id' => 'ASC']);
+        $menus = $menuRepository->findBy($criteres, ['id' => 'ASC']);
         $themes = $themeRepository->findBy([], ['nom' => 'ASC']);
         $regimes = $regimeRepository->findBy([], ['nom' => 'ASC']);
         // render() lit le template, fabrique le HTML et le met dans un objet Response
