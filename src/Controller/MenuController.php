@@ -23,18 +23,11 @@ final class MenuController extends AbstractController
         // get 'theme' = la valeur du champ name="theme"
         $themeId = $request->query->get('theme');
         $regimeId = $request->query->get('regime');
-        // critères de rech : vide au départ = tous les menus
-        $criteres = [];
-        // un thème choisi seulement si la valeur n'est ni absente (null) ni vide ("")
-        if ($themeId !== null && $themeId !== '') {
-            $criteres['theme'] = $themeId;
-        }
-        // idem pour regime : 
-        if ($regimeId !== null && $regimeId !== '') {
-            $criteres['regime'] = $regimeId;
-        }
-        // [] = aucune condition (tous les menus - themes - regimes etc..)
-        $menus = $menuRepository->findBy($criteres, ['id' => 'ASC']);
+        $nbPersonnes = $request->query->get('nbPersonnes');
+        $prixMin = $request->query->get('prixMin');
+        $prixMax = $request->query->get('prixMax');
+
+        $menus = $menuRepository->findAvecFiltres($themeId, $regimeId, $nbPersonnes, $prixMin, $prixMax);
         $themes = $themeRepository->findBy([], ['nom' => 'ASC']);
         $regimes = $regimeRepository->findBy([], ['nom' => 'ASC']);
         // render() lit le template, fabrique le HTML et le met dans un objet Response
@@ -43,7 +36,10 @@ final class MenuController extends AbstractController
             'themes' => $themes,
             'regimes' => $regimes,
             'themeChoisi' => $themeId,
-            'regimeChoisi' => $regimeId
+            'regimeChoisi' => $regimeId,
+            'nbPersonnesChoisi' => $nbPersonnes,
+            'prixMinChoisi' => $prixMin,
+            'prixMaxChoisi' => $prixMax
         ]);
     }
 
@@ -54,7 +50,7 @@ final class MenuController extends AbstractController
     public function detail(Menu $menu): Response
     {
         return $this->render('menu/detail.html.twig', [
-            'menu' => $menu
+            'menu' => $menu,
         ]);
         // Si aucun menu n'a cet id, Symfony renvoie une page 404.
     }

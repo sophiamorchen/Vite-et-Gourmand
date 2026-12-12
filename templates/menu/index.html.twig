@@ -30,15 +30,15 @@
                     </div>
                     <div class="col-lg">
                         <label for="filtre-nb-personnes" class="form-label">Nombre de personnes</label>
-                        <input type="number" name="nbPersonnes" id="filtre-nb-personnes" min="1" placeholder="Ex: 4" class="form-control">
+                        <input type="number" name="nbPersonnes" id="filtre-nb-personnes" min="1" placeholder="Ex: 4" class="form-control" value="{{ nbPersonnesChoisi }}">
                     </div>
                     <div class="col-lg">
                         <label for="filtre-prix-min" class="form-label">Prix minimum (€)</label>
-                        <input type="number" name="prixMin" id="filtre-prix-min" min="0" placeholder="Ex: 100" class="form-control">
+                        <input type="number" name="prixMin" id="filtre-prix-min" min="0" placeholder="Ex: 100" class="form-control" value="{{ prixMinChoisi }}">
                     </div>
                     <div class="col-lg">
                         <label for="filtre-prix-max" class="form-label">Prix maximum (€)</label>
-                        <input type="number" name="prixMax" id="filtre-prix-max" min="0" placeholder="Ex: 400" class="form-control">
+                        <input type="number" name="prixMax" id="filtre-prix-max" min="0" placeholder="Ex: 400" class="form-control" value="{{ prixMaxChoisi }}">
                     </div>               
                 </div>
                 <div class="text-center mt-4">
@@ -67,6 +67,9 @@
                             </div>
                         </div>
                     </div>
+                {% else %}
+                    {# s'affiche uniquement si la liste desmenus est vide après une recherche infructueuse #} 
+                    <div class="col-12"><p>Aucun menu ne correspond à votre recherche. Réinitialisez les filtres ou lancez une nouvelle recherche</p></div>
                 {% endfor %}
             </div>
         </div>
