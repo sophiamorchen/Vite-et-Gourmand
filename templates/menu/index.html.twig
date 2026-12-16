@@ -6,26 +6,58 @@
     <section class="py-5">
         <div class="container-fluid vg-container text-center">
             <h1 class="mb-5">Nos menus</h1>
-            <div class="row g-5">
-                {% for menu in menus %}
-                    <div class="col-md-4">
-                        <div class="card h-100 bg-white">
-                            <div class="d-flex flex-column card-body align-items-center">
-                                {# set = ranger dans une variable : la 1ere image du menu (plus petit $id grâce à OrderBy) #}
-                                {% set image = menu.images|first %}
-                                {% if image %}
-                                    <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded mb-4 vg-card-img">
-                                {% endif %}
-                                {# asset() : fabrique l'adresse /uploads/menus/... à partir du chemin en base #}
-                                <h2 class="card-title h5 fw-bold mb-4">Menu {{ menu.titre }}</h2>
-                                <p>{{ menu.description }}</p>
-                               
-                                <p>Minimum {{ menu.nbPersonneMinimum }} personnes : <span class="fw-bold">{{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€ </span></p>
-                                <a href="{{ path('app_menu_detail', {id: menu.id}) }}" class="btn btn-primary mt-auto">Voir le détail</a>
-                            </div>
-                        </div>
+            {# Block filtres #}
+            {# GET = valeur de name part dans l'url #}
+            {#  data-action-> .. appelle la methode filter du controller filtre #}
+            {# événement "change" sur tout le form (au lieu de "sur chaque champ" => car l'évé "change" remonte jusqu'au form - puis même sur document puis window) #}
+            {# filter:prevent = désactiver le comportement par défaut de submit #}
+            <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start" data-controller="filtres" data-action="change->filtres#filter submit->filtres#filter:prevent">
+                <div class="row g-3">
+                    {# label for = id du champ : le lecteur d'écran lit le nom du champ #}
+                    <div class="col-lg">
+                        <label for="filtre-regime" class="form-label">Régime</label>
+                        <select name="regime" id="filtre-regime" class="form-select">
+                            <option value="">Tous les régimes</option>
+                            {% for regime in regimes %}
+                                <option value="{{ regime.id }}" {% if regime.id == regimeChoisi %}selected{% endif %}>{{ regime.nom }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
-                {% endfor %}
+                    <div class="col-lg">
+                        <label for="filtre-theme" class="form-label">Thème</label>
+                        <select name="theme" id="filtre-theme" class="form-select">
+                            <option value="">Tous les thèmes</option>
+                            {% for theme in themes %}
+                                <option value="{{ theme.id }}" {% if theme.id == themeChoisi %}selected{% endif %}>{{ theme.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-nb-personnes" class="form-label">Nombre de personnes</label>
+                        <input type="number" name="nbPersonnes" id="filtre-nb-personnes" min="1" placeholder="Ex: 4" class="form-control" value="{{ nbPersonnesChoisi }}">
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-prix-min" class="form-label">Prix minimum (€)</label>
+                        <input type="number" name="prixMin" id="filtre-prix-min" min="0" placeholder="Ex: 100" class="form-control" value="{{ prixMinChoisi }}">
+                    </div>
+                    <div class="col-lg">
+                        <label for="filtre-prix-max" class="form-label">Prix maximum (€)</label>
+                        <input type="number" name="prixMax" id="filtre-prix-max" min="0" placeholder="Ex: 400" class="form-control" value="{{ prixMaxChoisi }}">
+                    </div>               
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary">Filtrer</button>
+                    <a href="{{ path('app_menus') }}" class="btn btn-outline-dark">Réinitialiser</a>
+                </div>
+            </form>
+            {# message de statut (rgaa) : role="status" lu automatiquement par les lecteurs d'écran dès que le texte change #}
+            {# présent dès le début puis texte changé par JS si résultat bouge #}
+            <p role="status" id="resultat-filtres" class="mb-4">
+                Menus trouvés : {{ menus|length }} 
+            </p>
+            {# Block cards des menus #}
+            <div class="row g-5" id="liste-menus">
+                {{ include('menu/_cartes.html.twig') }}
             </div>
         </div>
     </section>
