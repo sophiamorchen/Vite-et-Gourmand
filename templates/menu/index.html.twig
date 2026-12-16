@@ -6,8 +6,12 @@
     <section class="py-5">
         <div class="container-fluid vg-container text-center">
             <h1 class="mb-5">Nos menus</h1>
+            {# Block filtres #}
             {# GET = valeur de name part dans l'url #}
-            <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start">
+            {#  data-action-> .. appelle la methode filter du controller filtre #}
+            {# événement "change" sur tout le form (au lieu de "sur chaque champ" => car l'évé "change" remonte jusqu'au form - puis même sur document puis window) #}
+            {# filter:prevent = désactiver le comportement par défaut du bouton #}
+            <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start" data-controller="filtres" data-action="change->filtres#filter submit->filtres#filter:prevent">
                 <div class="row g-3">
                     {# label for = id du champ : le lecteur d'écran lit le nom du champ #}
                     <div class="col-lg">
@@ -47,30 +51,9 @@
                 </div>
             </form>
 
-
-            <div class="row g-5">
-                {% for menu in menus %}
-                    <div class="col-md-4">
-                        <div class="card h-100 bg-white">
-                            <div class="d-flex flex-column card-body align-items-center">
-                                {# set = ranger dans une variable : la 1ere image du menu (plus petit $id grâce à OrderBy) #}
-                                {% set image = menu.images|first %}
-                                {% if image %}
-                                    <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 rounded mb-4 vg-card-img">
-                                {% endif %}
-                                {# asset() : fabrique l'adresse /uploads/menus/... à partir du chemin en base #}
-                                <h2 class="card-title h5 fw-bold mb-4">Menu {{ menu.titre }}</h2>
-                                <p>{{ menu.description }}</p>
-                               
-                                <p>Minimum {{ menu.nbPersonneMinimum }} personnes : <span class="fw-bold">{{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€ </span></p>
-                                <a href="{{ path('app_menu_detail', {id: menu.id}) }}" class="btn btn-primary mt-auto">Voir le détail</a>
-                            </div>
-                        </div>
-                    </div>
-                {% else %}
-                    {# s'affiche uniquement si la liste desmenus est vide après une recherche infructueuse #} 
-                    <div class="col-12"><p>Aucun menu ne correspond à votre recherche. Réinitialisez les filtres ou lancez une nouvelle recherche</p></div>
-                {% endfor %}
+            {# Block cards des menus #}
+            <div class="row g-5" id="liste-menus">
+                {{ include('menu/_cartes.html.twig') }}
             </div>
         </div>
     </section>

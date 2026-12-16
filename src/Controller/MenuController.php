@@ -28,6 +28,16 @@ final class MenuController extends AbstractController
         $prixMax = $request->query->get('prixMax');
 
         $menus = $menuRepository->findAvecFiltres($themeId, $regimeId, $nbPersonnes, $prixMin, $prixMax);
+
+        // demande de mon JS (fetch avec l'en tête X-Requested-With): seulement les cartes, pas la page entière
+        // vendor/Symfony/http_foundation/Request.php, méthode isXmlHttpRequest()
+        if ($request->isXmlHttpRequest()) {
+            return $this->render('menu/_cartes.html.twig', [
+                'menus' => $menus, // le fragment n'a besoin que des menus 
+            ]);
+        }
+
+
         $themes = $themeRepository->findBy([], ['nom' => 'ASC']);
         $regimes = $regimeRepository->findBy([], ['nom' => 'ASC']);
         // render() lit le template, fabrique le HTML et le met dans un objet Response

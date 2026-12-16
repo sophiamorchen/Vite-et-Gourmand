@@ -17,7 +17,7 @@ class MenuRepository extends ServiceEntityRepository
     }
 
     /**
-     * Menus qui correspondent aux filtres de /menus (filtre vide ou absent = ignoré)
+     * Menus qui correspondent aux filtres de /menus
      * @return Menu[]
      */
     public function findAvecFiltres(?string $themeId, ?string $regimeId, ?string $nbPersonnes, ?string $prixMin, ?string $prixMax): array
