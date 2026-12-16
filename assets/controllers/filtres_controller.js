@@ -16,7 +16,7 @@ export default class extends Controller {
         // this._fooBar = this.fooBar.bind(this)
 
         // dernière adresse demandée au serveur (aucune au départ)
-        this.derniereAdresse = null;
+        this.derniereUrl = null;
     }
 
     connect() {
@@ -47,7 +47,7 @@ export default class extends Controller {
 
         // choix du à la double soumission du boutton + methode #filter
         if (url === this.derniereUrl) {
-            console.log('même url :  rien à faire');
+            // console.log('même url :  rien à faire');
             return;
         }
         this.derniereUrl = url;
@@ -55,7 +55,7 @@ export default class extends Controller {
 
         // demander au serveur les cartes pour ces filtres
         // X-Requested-With : MenuController le teste avec isXmlHttpRequest() -> renvoie seulement _cartes.html.twig
-        // XMLHttpRequest = objet intégré du navigateur: permet de faire des requêtes HTTP en JS
+        // XMLHttpRequest = texte attendu par symfo dans l'en tête
         fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
             .then(reponse => reponse.text()) // reponse ) la réponse ENTIERE ; .text() lit seulement son CORPS
             .then(html => {
@@ -64,6 +64,8 @@ export default class extends Controller {
                 // SECURITE : innerHTML lit le texte comme du HTML -> seulement du HTML fabriqué par MON serveur 
                 // (_cartes.html.twig, données échappées par twig : /!\ jamais de "raw" dans ce fichier )
                 cards.innerHTML = html;
+                const nombre = cards.querySelectorAll('.card').length;
+                document.getElementById('resultat-filtres').textContent = "Menus trouvés : " + nombre;
 
             }) // html = le corps, en texte
     }

@@ -10,7 +10,7 @@
             {# GET = valeur de name part dans l'url #}
             {#  data-action-> .. appelle la methode filter du controller filtre #}
             {# événement "change" sur tout le form (au lieu de "sur chaque champ" => car l'évé "change" remonte jusqu'au form - puis même sur document puis window) #}
-            {# filter:prevent = désactiver le comportement par défaut du bouton #}
+            {# filter:prevent = désactiver le comportement par défaut de submit #}
             <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start" data-controller="filtres" data-action="change->filtres#filter submit->filtres#filter:prevent">
                 <div class="row g-3">
                     {# label for = id du champ : le lecteur d'écran lit le nom du champ #}
@@ -50,7 +50,11 @@
                     <a href="{{ path('app_menus') }}" class="btn btn-outline-dark">Réinitialiser</a>
                 </div>
             </form>
-
+            {# message de statut (rgaa) : role="status" lu automatiquement par les lecteurs d'écran dès que le texte change #}
+            {# présent dès le début puis texte changé par JS si résultat bouge #}
+            <p role="status" id="resultat-filtres" class="mb-4">
+                Menus trouvés : {{ menus|length }} 
+            </p>
             {# Block cards des menus #}
             <div class="row g-5" id="liste-menus">
                 {{ include('menu/_cartes.html.twig') }}
