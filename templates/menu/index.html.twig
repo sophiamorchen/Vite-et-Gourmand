@@ -9,8 +9,9 @@
             {# Block filtres #}
             {# GET = valeur de name part dans l'url #}
             {#  data-action-> .. appelle la methode filter du controller filtre #}
-            {# événement "change" sur tout le form (au lieu de "sur chaque champ" => car l'évé "change" remonte jusqu'au form - puis même sur document puis window) #}
-            {# filter:prevent = désactiver le comportement par défaut de submit #}
+            {# événement "change" sur tout le form (au lieu de "sur chaque champ" => car l'évé "change" remonte jusqu'au form - puis sur doc puis window) #}
+            {# filter:prevent = bloque l'envoi par défaut de submit qui appelerait turbo 
+            /!\ fn filter lancée mais tombe sur if si URL : "==="#}
             <form action="{{ path('app_menus') }}" method="get" class="bg-white rounded p-4 mb-5 text-start" data-controller="filtres" data-action="change->filtres#filter submit->filtres#filter:prevent">
                 <div class="row g-3">
                     {# label for = id du champ : le lecteur d'écran lit le nom du champ #}

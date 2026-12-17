@@ -42,10 +42,12 @@ export default class extends Controller {
         // 2. les écrire comme dans une URL : regime=&theme=2 ...
         const parametres = new URLSearchParams(donnees);
         //console.log(parametres.toString());
-        // 3. adresse complete : action du form (/menu + ? + params )
+        // 3. adresse complete : propriété action de l'objet form (en local => "http://localhost:8000/menus") + ? + params )
+        // /!\ différent de l'attribut de l'élément form du htlm (action="/menus")
+        // ligne if (url === this.derniereUrl) marche parce que les deux URL sont fabriquées de la même façon, avec la props
         const url = this.element.action + '?' + parametres.toString();
 
-        // choix du à la double soumission du boutton + methode #filter
+        // deux appels de filter() avec la touche "entrée" (change puis submit) : même URL => pas de 2e demande
         if (url === this.derniereUrl) {
             // console.log('même url :  rien à faire');
             return;
