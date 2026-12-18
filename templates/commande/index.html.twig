@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commander le menu {{ menu.titre }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+
+    <section class="py-5">
+        <div class="container-fluid vg-container text-center">
+            <h1 class="mb-5">Commander le menu {{ menu.titre }}</h1>
+        </div>
+    </section>
+{% endblock %}
