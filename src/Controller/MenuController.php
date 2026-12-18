@@ -13,14 +13,14 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class MenuController extends AbstractController
 {
-    // L'attribut #[Route] relie l'URL donnée ("/menus") à cette méthode
+    // #[Route] = attribut
     // si URL = "/menus" : appelle la methode index() du controleur MenuController
     #[Route('/menus', name: 'app_menus')]
     public function index(Request $request, MenuRepository $menuRepository, RegimeRepository $regimeRepository, ThemeRepository $themeRepository): Response
     // MenuRepository reçu en paramètre : Symfony le donne d'après son type (autowiring)
     {
-        // query = lapartie de l'adresse après le ? 
-        // get 'theme' = la valeur du champ name="theme"
+        // query = partie de l'adresse après le ?
+        // get('theme') = la valeur du champ name="theme"
         $themeId = $request->query->get('theme');
         $regimeId = $request->query->get('regime');
         $nbPersonnes = $request->query->get('nbPersonnes');
@@ -36,7 +36,6 @@ final class MenuController extends AbstractController
                 'menus' => $menus, // le fragment n'a besoin que des menus 
             ]);
         }
-
 
         $themes = $themeRepository->findBy([], ['nom' => 'ASC']);
         $regimes = $regimeRepository->findBy([], ['nom' => 'ASC']);
@@ -55,14 +54,13 @@ final class MenuController extends AbstractController
 
     #[Route('/menus/{id}', name: 'app_menu_detail')]
     // Menu $menu : symfo lit {id}, cherche le menu avec cet id en base
-    // et renvoie une 404 s'il ne le trouve pas (EntityValueResolver)
+    // doc : https://symfony.com/doc/7.4/doctrine.html#automatically-fetching-objects-entityvalueresolver
     // vendor/symfony/doctrine-bridge/ArgumentResolver/EntityValueResolver.php, Ctrl+F "object not found"
     public function detail(Menu $menu): Response
     {
         return $this->render('menu/detail.html.twig', [
             'menu' => $menu,
-
         ]);
-        // Si aucun menu n'a cet id, Symfony renvoie une page 404.
+        // Si aucun menu n'a cet id, Symfony renvoie une page 404 (EntityValueResolver)
     }
 }
