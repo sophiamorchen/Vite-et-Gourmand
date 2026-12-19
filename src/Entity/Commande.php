@@ -98,7 +98,7 @@ class Commande
         return $this->datePrestation;
     }
 
-    public function setDatePrestation(\DateTimeImmutable $datePrestation): static
+    public function setDatePrestation(?\DateTimeImmutable $datePrestation): static
     {
         $this->datePrestation = $datePrestation;
 
@@ -110,7 +110,7 @@ class Commande
         return $this->heureLivraison;
     }
 
-    public function setHeureLivraison(\DateTimeImmutable $heureLivraison): static
+    public function setHeureLivraison(?\DateTimeImmutable $heureLivraison): static
     {
         $this->heureLivraison = $heureLivraison;
 
