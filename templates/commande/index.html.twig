@@ -6,7 +6,20 @@
 
     <section class="py-5">
         <div class="container-fluid vg-container text-center">
-            <h1 class="mb-5">Commander le menu {{ menu.titre }}</h1>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Commander le menu {{ menu.titre }}</h1>
+                    <h2 class="h4">Vos coordonnées</h2>
+                    <p>{{ app.user.prenom }}</p>
+                    <p>{{ app.user.nom }}</p>
+                    <p>{{ app.user.email }}</p>
+                    <p>{{ app.user.telephone }}</p>
+                    {{ form_start(form) }} {# <form method="post" #}
+                    {{ form_widget(form) }} {#  tous les champs + leurs labels #}
+                    {{ form_end(form) }} {#  </form> #}
+                </div>
+            </div>
         </div>
+         
     </section>
 {% endblock %}
