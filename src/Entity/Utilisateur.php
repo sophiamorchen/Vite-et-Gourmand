@@ -5,7 +5,7 @@ namespace App\Entity;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // règle : "valeur unique en base"
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints as Assert; // sert à poser des règles, ici vérifiées par php (il doit passer par un validator, Ex: pendant un "$form->isValid" ), pour TOUT utilisateur (vs: Assert dans constraints de Form : un form en particulier)
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface; //L'interface "a un mot de passe"
 use Symfony\Component\Security\Core\User\UserInterface; // l'interface : "peut se connecter"
 

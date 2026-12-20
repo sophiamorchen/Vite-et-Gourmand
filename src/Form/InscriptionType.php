@@ -9,7 +9,7 @@ use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface; // L'objet qui reçoit les ->add()
 use Symfony\Component\OptionsResolver\OptionsResolver; // Pour régler data_class
-use Symfony\Component\Validator\Constraints as Assert; // mêmes règles que dans l'entité
+use Symfony\Component\Validator\Constraints as Assert; // pose les règles l'ors du remplissage d'un form spécifique, vérifiées lors d'un "isValid"
 use Symfony\Component\Form\Extension\Core\Type\PasswordType; // champ masqué ("*****")
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType; // deux champs comparés
 
@@ -85,6 +85,7 @@ class InscriptionType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
+            // "ce form remplit un objet Utilisateur"
             'data_class' => Utilisateur::class,
         ]);
     }
