@@ -12,6 +12,11 @@ use App\Form\CommandeType;
 use Symfony\Component\HttpFoundation\Request; // La requête HTTP (ce qu'envoie le nav)
 use App\Repository\HoraireRepository;
 use Symfony\Component\Form\FormError; // erreur custom
+use App\Service\CalculPrixMenu;
+use App\Service\CalculLivraison;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; // toutes les erreurs du client HTTP (geocodage en panne etc... )
+use Psr\Log\LoggerInterface; // le logger de symfony (écrit dans var/log/dev.log en local)
+
 
 
 
@@ -25,7 +30,7 @@ final class CommandeController extends AbstractController
     // route accessible aux personnes connectées uniquement
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
     #[IsGranted('IS_AUTHENTICATED')]
-    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository): Response
+    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu): Response
     {
 
         $commande = new Commande();
@@ -35,17 +40,18 @@ final class CommandeController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             //horaires
             $jours = [1 => 'lundi', 2 => 'mardi', 3 => 'mercredi', 4 => 'jeudi', 5 => 'vendredi', 6 => 'samedi', 7 => 'dimanche'];
-            $jour = $jours[$commande->getDatePrestation()->format('N')]; // me donne le numero du jour de la semaine
-            $horaireJourChoisi = $horaireRepository->findOneBy(['jour' => $jour]);
+            $jourChoisi = $jours[$commande->getDatePrestation()->format('N')]; // me donne le numero du jour de la semaine
+            $horaireJourChoisi = $horaireRepository->findOneBy(['jour' => $jourChoisi]);
 
             if ($horaireJourChoisi->getHeureOuverture() === null) { // lundi = null en bdd
-                $form->get('datePrestation')->addError(new FormError('Nous ne livrons pas le ' . $jour));
+                $form->get('datePrestation')->addError(new FormError('Nous ne livrons pas le ' . $jourChoisi));
             } else {
-                $heure = $commande->getHeureLivraison()->format('H:i');
+
+                $heureChoisie = $commande->getHeureLivraison()->format('H:i');
                 $ouverture = $horaireJourChoisi->getHeureOuverture()->format('H:i');
                 $fermeture = $horaireJourChoisi->getHeureFermeture()->format('H:i');
-                if ($heure < $ouverture || $heure > $fermeture) {
-                    $form->get('heureLivraison')->addError(new FormError('Le ' . $jour . ' nous livrons entre ' . $ouverture . ' et ' . $fermeture));
+                if ($heureChoisie < $ouverture || $heureChoisie > $fermeture) {
+                    $form->get('heureLivraison')->addError(new FormError('Le ' . $jourChoisi . ' nous livrons entre ' . $ouverture . ' et ' . $fermeture));
                 }
             }
             // min pers choisi
@@ -60,6 +66,84 @@ final class CommandeController extends AbstractController
         return $this->render('commande/index.html.twig', [
             'menu' => $menu,
             'form' => $form
+        ]);
+    }
+
+    // Morceau de HTML du prix, demandé par le JS de la page de commande (fetch)
+    // Route à part : la page affiche le formulaire, ce morceau n'affiche que le prix
+    #[Route('/menus/{id}/commander/prix', name: 'app_commande_prix', methods: ['GET'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function prix(Menu $menu, Request $request, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
+    {
+
+        // ?nbPersonnes=13 dans l'adresse ; getInt() -> int (absent = 0, pas un entier = 400)
+        // getInt() : vendor/symfony/http-foundation/ParameterBag.php
+        $nbPersonnesChoisi = $request->query->getInt('nbPersonnes');
+
+        // TABLEAU : prixSansReduc, reduc, prixMenuFinal (en cts)
+        $prixMenuChoisi = null; // null = pas de prix
+        if ($nbPersonnesChoisi >= $menu->getNbPersonneMinimum()) {
+            $prixMenuChoisi = $calculPrixMenu->calculer($menu, $nbPersonnesChoisi);
+        }
+
+        // Adresse de livraison : 3 morceaux dans l'URL (?adresse=... &codePostal=... &ville=)
+        // getString() -> cast en string, '' si absent ; (utile dans le cas d'un null) ; get() fonctionne aussi mais renvoie null si param absent et trim(null) est déprécié depuis PHP 8.1
+        // getString() : vendor/symfony/http-foundation/InputBag.php
+        $adresse = trim($request->query->getString('adresse'));
+        $codePostal = trim($request->query->getString('codePostal'));
+        $ville = trim($request->query->getString('ville'));
+
+        // morceau vide -> pas d'adresse -> pas d'appel à l'IGN inutile
+        // code postal : mauvais format -> pas d'appel non plus
+
+        $adresseComplete = null;
+        $codePostalInvalide = false;
+        if ($adresse !== '' && $codePostal !== '' && $ville !== '') {
+            // pareil que dans CommandType Assert\Regex) : 5 chiffres
+            // preg_match renvoie 1 si ok, 0 sinon
+            if (preg_match('/^\d{5}$/', $codePostal) === 1) {
+                $adresseComplete = $adresse . ' ' . $codePostal . ' ' . $ville;
+            } else {
+                $codePostalInvalide = true;
+            }
+        }
+
+        // calcul de l'IGN seulement si l'adresse !== null
+        // getGeoInfos() renvoie le 1er res entier, ou null si l'IGN ne trouve rien
+        $geoInfos = null; // null = pas d'appel
+        $prixLivraison = null; // float en euros, null pas calculé
+        $erreurGeocodage = false;
+        if ($adresseComplete !== null) {
+            try {
+                $geoInfos = $calculLivraison->getGeoInfos($adresseComplete);
+                if ($geoInfos !== null) {
+                    $prixLivraison = $calculLivraison->calculerPrixLivraison($geoInfos);
+                }
+                // IGN en panne, code d'erreur(maintenance), réponse illisible(ex: toArray reçoit une page html)
+                // doc : https://symfony.com/doc/7.4/http_client.html#handling-exceptions 
+
+            } catch (ExceptionInterface $e) {
+                $erreurGeocodage = true;
+                // trace pour moi, sans données perso de l'utilisateur : $e->getMessage() contient l'url = bad
+                // $e::class = seulement le type de l'erreur (ex: TransportException)
+                // doc : https://symfony.com/doc/7.4/logging.html#logging-a-message
+
+                $logger->error('Calcul de livraison : Appel IGN impossible (' . $e::class . ')');
+            }
+        }
+
+
+        // pas de base.html.twig : seulement le morceau (comme menu/_cartes.html.twig)
+        return $this->render('commande/_prix.html.twig', [
+            'menu' => $menu,
+            'nbPersonnes' => $nbPersonnesChoisi,
+            'prixMenuChoisi' => $prixMenuChoisi,
+            'adresseComplete' => $adresseComplete,
+            'geoInfos' => $geoInfos,
+            'codePostalInvalide' => $codePostalInvalide,
+            'prixLivraison' => $prixLivraison,
+            'erreurGeocodage' => $erreurGeocodage
+
         ]);
     }
 }
