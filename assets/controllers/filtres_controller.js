@@ -36,24 +36,26 @@ export default class extends Controller {
 
     }
     filter(event) {
-        // 1. lire les 5 champs du form (name => valeur)
-        const donnees = new FormData(this.element);
+        // 1. au "change" : lire les 5 champs du form (name => valeur)
         //console.log(Object.fromEntries(donnees));
+        const donnees = new FormData(this.element);
+
         // 2. les écrire comme dans une URL : regime=&theme=2 ...
-        const parametres = new URLSearchParams(donnees);
         //console.log(parametres.toString());
+        const parametres = new URLSearchParams(donnees);
+
         // 3. adresse complete : propriété action de l'objet form (en local => "http://localhost:8000/menus") + ? + params )
         // /!\ différent de l'attribut de l'élément form du htlm (action="/menus")
         // ligne if (url === this.derniereUrl) marche parce que les deux URL sont fabriquées de la même façon, avec la props
         const url = this.element.action + '?' + parametres.toString();
 
         // deux appels de filter() avec la touche "entrée" (change puis submit) : même URL => pas de 2e demande
+        // console.log('même url :  rien à faire');
         if (url === this.derniereUrl) {
-            // console.log('même url :  rien à faire');
             return;
         }
-        this.derniereUrl = url;
         // console.log('nouvelle url : ' + url)
+        this.derniereUrl = url;
 
         // demander au serveur les cartes pour ces filtres
         // X-Requested-With : MenuController le teste avec isXmlHttpRequest() -> renvoie seulement _cartes.html.twig
