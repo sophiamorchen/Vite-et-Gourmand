@@ -4,11 +4,13 @@ namespace App\Service;
 
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
+// IGN : Institut national de l'information géographique et forestière
+// On utilise deux de ses services : Le géocodage et l'itinéraire
+
 //Erreurs : getGeoInfos() et calculerDistance() peuvent lancer une exception du client HTTP :
 // ex: IGN qui ne répond pas, code d'erreur(IGN en maintenance), réponse illisible(toArray reçoit une page html)
-// Pas attrappées ici -> page Commande les attrape avec try/catch (ExceptionInterface $e)
+// On ne les attrappe pas ici -> page Commande les attrape avec try/catch (ExceptionInterface $e)
 // doc : https://symfony.com/doc/7.4/http_client.html#handling-exceptions
-
 
 
 class CalculLivraison
@@ -20,7 +22,7 @@ class CalculLivraison
     ) {}
 
 
-    // Geocodage : envoie une adresse à l'API de l'IGN et renvoie le 1er résultat entier
+    // API de geocodage de l'IGN : on donne une adresse et l'API renvoie le 1er résultat entier
     // coordonnées, citycode, label...)
     // même requête que culr -G (get) ".../geocodage/search..."
     public function getGeoInfos(string $adresseCommande): ?array
@@ -36,16 +38,18 @@ class CalculLivraison
         // toArray() = la rép JSON devient un tableau php
         $donnees = $response->toArray();
 
-        // si features vide = l'IGN ne trouve pas l'adresse -> on retourne : null
+        // si features vide = geocodage ne trouve pas l'adresse -> on retourne : null
         // alors page commande teste null => affiche adresse introuvable
         if (empty($donnees['features'])) {
             return null;
         }
         // features -> 1er résultat (0) : on le renvoie en entier
         return $donnees['features'][0];
+        // exemple de sortie : https://data.geopf.fr/geocodage/openapi
+
     }
 
-
+    // API d'intinéraire de l'IGN : on donne long et lat et l'API renvoie la distance en voiture entre deux points + params
     public function calculerDistance(array $longLatAdresse): float
     {
         $response = $this->client->request(
@@ -53,9 +57,9 @@ class CalculLivraison
             'https://data.geopf.fr/navigation/itineraire',
             [
                 'query' => [
-                    'resource' => 'bdtopo-osrm', // moteur OSRM conseillé par la doc IGN
+                    'resource' => 'bdtopo-osrm', // moteur OSRM conseillé par la doc de l'IGN
                     'start' => '-0.574745,44.842395', // départ place de la comédie (siege de Vite & Gourmand)
-                    'end' => $longLatAdresse[0] . ',' . $longLatAdresse[1], // arrivée : "longitude,latitude"
+                    'end' => $longLatAdresse[0] . ',' . $longLatAdresse[1], // arrivée : [0] = longitude, [1] = latitude
                     'profile' => 'car', // en voiture
                     'distanceUnit' => 'kilometer', // unité de distance (m ou km)
                     'getSteps' => 'false', // pas de détail des étapes
@@ -66,6 +70,7 @@ class CalculLivraison
         $donnees = $response->toArray();
 
         return $donnees['distance'];
+        // parametres obligatoires et facultatifs : https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-itineraire/
     }
 
     // prix de la livraison : gratuit dans bordeaux
