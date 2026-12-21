@@ -76,9 +76,10 @@ final class CommandeController extends AbstractController
     public function prix(Menu $menu, Request $request, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
     {
 
-        // ?nbPersonnes=13 dans l'adresse ; getInt() -> int (absent = 0, pas un entier = 400)
-        // getInt() : vendor/symfony/http-foundation/ParameterBag.php
-        $nbPersonnesChoisi = $request->query->getInt('nbPersonnes');
+        // ?nbPersonnes=13 dans l'adresse ; si vide ou pas un entier -> null (au lieu d'une erreur 400 (bad request)) -> 0
+        // filter() : vendor/symfony/http-foundation/InputBag.php ; FILTER_NULL_ON_FAILURE = renvoyer null si la valeur n'est pas valide
+        // remplacé getInt() par filter() : Pourquoi ? pour la fonction connect et calculer() dans prix_commande_controller.js. pas de nbPersonne sélectionné = erreur 
+        $nbPersonnesChoisi = $request->query->filter('nbPersonnes', 0, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0;
 
         // TABLEAU : prixSansReduc, reduc, prixMenuFinal (en cts)
         $prixMenuChoisi = null; // null = pas de prix
