@@ -36,7 +36,7 @@ class CommandeType extends AbstractType
                 'label' => 'Code Postal',
                 'constraints' => [
                     new Assert\NotBlank(), // CP = obligatoire
-                    new Assert\Regex('/^\d{5}$/', message: 'Le code postal doit contenir 5 chiffres ')
+                    new Assert\Regex('/^\d{5}$/', message: 'Petit souci de recette, un code postal doit contenir ni plus ni moins de 5 chiffres')
                 ],
             ])
             // si je définis des options de champ, je met NULL en 2nd arg pour le type, deviné par symfony si null
@@ -47,7 +47,7 @@ class CommandeType extends AbstractType
                     new Assert\NotBlank(),
                     new Assert\GreaterThanOrEqual(
                         'today +7 days', // aujourd'hui a minuit + 7 jours
-                        message: 'La prestation doit avoir lieu dans au moins 7 jours'
+                        message: 'Ouh là là, vous nous avez pris de court, la prestation doit avoir lieu dans au moins 7 jours'
                     )
                 ]
             ])

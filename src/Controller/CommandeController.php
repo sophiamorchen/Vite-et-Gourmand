@@ -16,6 +16,8 @@ use App\Service\CalculPrixMenu;
 use App\Service\CalculLivraison;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; // toutes les erreurs du client HTTP (geocodage en panne etc... )
 use Psr\Log\LoggerInterface; // le logger de symfony (écrit dans var/log/dev.log en local)
+use Doctrine\ORM\EntityManagerInterface;
+use App\Repository\CommandeRepository;
 
 
 
@@ -30,7 +32,7 @@ final class CommandeController extends AbstractController
     // route accessible aux personnes connectées uniquement
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
     #[IsGranted('IS_AUTHENTICATED')]
-    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu): Response
+    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger, EntityManagerInterface $em): Response
     {
 
         $commande = new Commande();
@@ -44,23 +46,76 @@ final class CommandeController extends AbstractController
             $horaireJourChoisi = $horaireRepository->findOneBy(['jour' => $jourChoisi]);
 
             if ($horaireJourChoisi->getHeureOuverture() === null) { // lundi = null en bdd
-                $form->get('datePrestation')->addError(new FormError('Nous ne livrons pas le ' . $jourChoisi));
+                $form->get('datePrestation')->addError(new FormError('Le ' . $jourChoisi . ' nos casseroles font la grasse matinée, choisissez un autre jour'));
             } else {
 
                 $heureChoisie = $commande->getHeureLivraison()->format('H:i');
                 $ouverture = $horaireJourChoisi->getHeureOuverture()->format('H:i');
                 $fermeture = $horaireJourChoisi->getHeureFermeture()->format('H:i');
                 if ($heureChoisie < $ouverture || $heureChoisie > $fermeture) {
-                    $form->get('heureLivraison')->addError(new FormError('Le ' . $jourChoisi . ' nous livrons entre ' . $ouverture . ' et ' . $fermeture));
+                    $form->get('heureLivraison')->addError(new FormError('Le ' . $jourChoisi . ' nos livreurs roulent seulement entre ' . $ouverture . ' et ' . $fermeture));
                 }
             }
             // min pers choisi
             $nbPersonnesMinRequis = $commande->getMenu()->getNbPersonneMinimum();
             if ($commande->getNbPersonnes() < $nbPersonnesMinRequis) {
-                $form->get('nbPersonnes')->addError(new FormError('Ce menu peut être commandé pour ' . $nbPersonnesMinRequis . ' personnes minimum.'));
+                $form->get('nbPersonnes')->addError(new FormError('Invitez les voisins !  Ce menu se commande à partir de ' . $nbPersonnesMinRequis . ' personnes minimum.'));
+            }
+
+            //stock du menu choisi
+            $stockMenu = $commande->getMenu()->getStock();
+            if ($stockMenu < $commande->getNbPersonnes()) {
+                $form->get('nbPersonnes')->addError(new FormError('Mission impossible, chef ! Il nous reste de quoi régaler ' . $stockMenu . ' personne(s), pas une de plus!'));
             }
 
             if ($form->isValid()) {
+                // recalcul côté serveur : pas de prix affiché par JS (modifiable dans le nav)
+                // menu = celui choisi dans la liste du form (pas forcément celui de l'url)
+                $montantsMenu = $calculPrixMenu->calculer($commande->getMenu(), $commande->getNbPersonnes()); // getNbPersonne forcément juste, on est dans le second isValid(), verif déjà faite
+
+                // code postal : champ mapped = false donc pas dans $commande, donc lu dans le fomr directement
+                $codePostal = $form->get('codePostal')->getData();
+                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $codePostal . ' ' . $commande->getVilleLivraison();
+
+                // meme calcul que dans prix() : geocodage puis prix de livraison
+                try {
+                    $geoInfos = $calculLivraison->getGeoInfos($adresseComplete);
+                    if ($geoInfos === null) {
+                        // erreur sous le champ, form invalide -> 422
+                        $form->get('adresseLivraison')->addError(new FormError('Notre livreur tourne en rond! Vérifiez votre adresse.'));
+                    } else {
+                        $prixLivraison = $calculLivraison->calculerPrixLivraison($geoInfos);
+
+                        // champs NOT NULL que le form remplit pas
+                        $commande->setDateCommande(new \DateTimeImmutable());
+                        $commande->setUtilisateur($this->getUser());
+
+                        // number_format renvoie le prixMenuFinalCentimes en string, puis conversion en DECIMAL fait par la BDD !
+                        // montantsMenu renvoie le tableau que retourne la methode calculer de la classe CalculPrixMenu
+                        // reconversion en euros ici : 
+                        $commande->setPrixMenu(number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', ''));
+                        $commande->setPrixLivraison(number_format($prixLivraison, 2, '.', ''));
+
+                        //numero de la commande
+                        $commande->setNumero('VG-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3))));
+
+                        // mise à jour du stock
+                        $menuChoisi = $commande->getMenu();
+                        $menuChoisi->setStock($menuChoisi->getStock() - $commande->getNbPersonnes());
+                        $em->persist($commande);
+                        $em->flush();
+
+                        // redirection après l'enregistrement
+                        // 303 (SEE_OTHER) = "va lire cette autre adresse en GET", attendu par turbo après un form
+                        return $this->redirectToRoute('app_commande_confirmation', [
+                            'numero' => $commande->getNumero(), // rempli le {numero} dans l'adresse ; symfo fabrique l'URL avec ce numéro
+                        ], Response::HTTP_SEE_OTHER);
+                    }
+                } catch (ExceptionInterface $e) {
+                    // IGN ne rép pas, erreur en haut du form (pa sliée à un champ) + trace dans le logger ss données perso
+                    $form->addError(new FormError('Notre GPS fait la sieste ! Le calcul de la livraison est indisponible. Réessayez un peu plus tard'));
+                    $logger->error('Commande : appel IGN impossible (' . $e::class . ')');
+                }
             }
         }
         return $this->render('commande/index.html.twig', [
@@ -68,6 +123,32 @@ final class CommandeController extends AbstractController
             'form' => $form
         ]);
     }
+
+
+    // page de confirmation, après l'enregistrement
+    // {numero} : le numero de la commande, pas l'id qui en dit trop
+    #[Route('/commande/{numero}', name: 'app_commande_confirmation', methods: ['GET'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function confirmation(string $numero, CommandeRepository $commandeRepository): Response
+    {
+        // des DEUX conditions : ce numero ET cette personne connectée
+        $commande = $commandeRepository->findOneBy([
+            'numero' => $numero, // numero reçu de l'URL
+            'utilisateur' => $this->getUser(),
+        ]);
+
+        // null = numéro inexistant ou commande de quelqu'un d'autre => même rep ! (sécu)
+        if ($commande === null) {
+            throw $this->createNotFoundException('Commande introuvable');
+        }
+        return $this->render(
+            'commande/confirmation.html.twig',
+            [
+                'commande' => $commande,
+            ]
+        );
+    }
+
 
     // Morceau de HTML du prix, demandé par le JS de la page de commande (fetch)
     // Route à part : la page affiche le formulaire, ce morceau n'affiche que le prix
@@ -81,10 +162,10 @@ final class CommandeController extends AbstractController
         // remplacé getInt() par filter() : Pourquoi ? pour la fonction connect et calculer() dans prix_commande_controller.js. pas de nbPersonne sélectionné = erreur 
         $nbPersonnesChoisi = $request->query->filter('nbPersonnes', 0, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0;
 
-        // TABLEAU : prixSansReduc, reduc, prixMenuFinal (en cts)
-        $prixMenuChoisi = null; // null = pas de prix
+        // TABLEAU : prixSansReductionCentimes, reductionCentimes, prixMenuFinalCentimes
+        $montantsMenu = null; // null = pas de prix
         if ($nbPersonnesChoisi >= $menu->getNbPersonneMinimum()) {
-            $prixMenuChoisi = $calculPrixMenu->calculer($menu, $nbPersonnesChoisi);
+            $montantsMenu = $calculPrixMenu->calculer($menu, $nbPersonnesChoisi);
         }
 
         // Adresse de livraison : 3 morceaux dans l'URL (?adresse=... &codePostal=... &ville=)
@@ -138,7 +219,7 @@ final class CommandeController extends AbstractController
         return $this->render('commande/_prix.html.twig', [
             'menu' => $menu,
             'nbPersonnes' => $nbPersonnesChoisi,
-            'prixMenuChoisi' => $prixMenuChoisi,
+            'montantsMenu' => $montantsMenu,
             'adresseComplete' => $adresseComplete,
             'geoInfos' => $geoInfos,
             'codePostalInvalide' => $codePostalInvalide,

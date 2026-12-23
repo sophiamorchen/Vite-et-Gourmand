@@ -12,27 +12,27 @@ class CalculPrixMenu
     public function calculer(Menu $menu, int $nbPersonnes): array
     {
 
-        $prixMenu = $this->convertionEnCentimes($menu->getPrix());
+        $prixMenuCentimes = $this->convertionEnCentimes($menu->getPrix());
         $minimum = $menu->getNbPersonneMinimum();
 
         // multiplier avant de diviser -> un seul arrondi, à la fin
         // si on divise d'abord => on arrondit le prix par pers puis on multiplie d'erreur
         // round arrondit au centime le plus proche -> avec (int) (pas obligatoire, je n'ai pas "declare(strict_types=1)") : le résultat redevient un entier
-        $prixSansReduction = (int) round($prixMenu * $nbPersonnes / $minimum);
+        $prixSansReductionCentimes = (int) round($prixMenuCentimes * $nbPersonnes / $minimum);
 
         // réduction de 10% si au moins 5 personnes de plus que le minimum
-        $reduction = 0;
+        $reductionCentimes = 0;
         if ($nbPersonnes >= $minimum + 5) {
             // x 10 /100 en entiers, pas x 0.1 qui ets un float
-            $reduction = (int) round($prixSansReduction * 10 / 100);
+            $reductionCentimes = (int) round($prixSansReductionCentimes * 10 / 100);
         }
 
         // On soustrait la réduction (pas de float(ex: pas x 0.9 (90%))) : 
         // les 3 montants tombent toujours juste
         return [
-            'prixSansReduction' => $prixSansReduction,
-            'reduction' => $reduction,
-            'prixMenuFinal' => $prixSansReduction - $reduction
+            'prixSansReductionCentimes' => $prixSansReductionCentimes,
+            'reductionCentimes' => $reductionCentimes,
+            'prixMenuFinalCentimes' => $prixSansReductionCentimes - $reductionCentimes
         ];
     }
 

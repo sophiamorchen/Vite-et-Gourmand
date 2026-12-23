@@ -1,6 +1,6 @@
 
-{% if prixMenuChoisi is null %}
-    <p>Ce menu peut être commandé pour {{ menu.nbPersonneMinimum }} personnes minimum.  </p>
+{% if montantsMenu is null %}
+    <p>Prix du menu : à partir de {{ menu.nbPersonneMinimum }} personnes.</p>
 {% else %}
 
     {#  morceau de html : le détail du prix (rempli par la route app_commande_prix) #}
@@ -9,24 +9,24 @@
     {# centimes / 100 -> euros, parenthèses obligatoires (sinon le filtre s'applique au 100 seulement) #}
     {# float seulement pour l'affichage : les calculs restent en cts dans CalculPrixMenu #}
     {#  même format que dans _cartes.html.twig et detail.html.twig #}
-    <p>Prix avant réduction : {{ (prixMenuChoisi.prixSansReduction / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
-    <p>Reduction {{ (prixMenuChoisi.reduction / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
-    <p>Prix du menu {{ (prixMenuChoisi.prixMenuFinal / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p>Prix avant réduction : {{ (montantsMenu.prixSansReductionCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p>Réduction (10% si applicable ) : {{ (montantsMenu.reductionCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p class="fw-bold">Prix final du menu : {{ (montantsMenu.prixMenuFinalCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
 {% endif %}
 
-{# 3 cas : adresse incomplète (pas d'appel geocodage) / Introuvable (geocodage -> null) / trouvée #}
+{# 5 cas : code postal faux, adresse incomplète , IGN ne rép pas , inrtrouvable , trouvée #}
 {% if codePostalInvalide %}
-    <p>Le code postal doit contenir 5 chiffres</p>
+    <p>Prix de la livraison : code postal à corriger (5 chiffres).</p>
 {% elseif adresseComplete is null %}
     
-    <p>Adresse de livraison incomplète</p>
+    <p>Où dressons-nous la table ? Complétez votre adresse pour connaître le prix de la livraison.</p>
 {% elseif erreurGeocodage %}
-    <p>Le calcul de la livraison est momentanément indisponible, réessayez plus tard.</p>
+    <p>Notre GPS fait la sieste ! Le calcul de la livraison est indisponible. Réessayez un peu plus tard.</p>
 
 {% elseif geoInfos is null %}
-    <p>Adresse introuvable, vérifiez-la.</p>
+    <p>Prix de la livraison : adresse à vérifier.</p>
 {% else %}
     {# label = l'adresse renvoyée par geocodage #}
-    <p>Adresse trouvée : {{ geoInfos.properties.label }}</p>
-    <p>Prix de livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p>Adresse de livraison : {{ geoInfos.properties.label }}</p>
+    <p>Prix pour la livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
 {% endif %} 
