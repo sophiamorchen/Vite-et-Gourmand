@@ -18,6 +18,12 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; // toutes les err
 use Psr\Log\LoggerInterface; // le logger de symfony (écrit dans var/log/dev.log en local)
 use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\CommandeRepository;
+use Symfony\Component\Mailer\MailerInterface; // service qui envoie les mails
+use Symfony\Bridge\Twig\Mime\TemplatedEmail; // un email dont le texte vient d'un template Twig
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface; // l'envoie du mail a échoué
+
+
+
 
 
 
@@ -32,7 +38,7 @@ final class CommandeController extends AbstractController
     // route accessible aux personnes connectées uniquement
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
     #[IsGranted('IS_AUTHENTICATED')]
-    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger, EntityManagerInterface $em): Response
+    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger, EntityManagerInterface $em, MailerInterface $mailer): Response
     {
 
         $commande = new Commande();
@@ -105,6 +111,25 @@ final class CommandeController extends AbstractController
                         $em->persist($commande);
                         $em->flush();
 
+                        // mail de confirmation, après le flush() : la commande est déjà enregistrée si l'envoi échoue
+                        // doc : https://symfony.com/doc/7.4/mailer.html
+                        // pâs de "from" : expéditeur déjà enregistré dans mailer.yaml
+                        $email = (new TemplatedEmail())
+                            ->to($commande->getUtilisateur()->getEmail())
+                            ->subject('Votre commande ' . $commande->getNumero() . ' est bien enregistrée')
+                            ->textTemplate('emails/confirmation_commande.txt.twig')
+                            ->context(['commande' => $commande]); // les données du template, comme dans un render()
+
+                        try {
+                            $mailer->send($email);
+                            $this->addFlash('success', 'Un email de confirmation vient de vous être envoyé')
+                        } catch (TransportExceptionInterface $e) {
+                            // trace sans données personnelles : l'id et le type d'erreur 
+                            $logger->error('Échec envoi mail de commande (commande ' . $commande->getId() . ' ) : ' . $e::class);
+                            $this->addFlash('warning', "Votre commande est bien enregistrée, mais l'email de confirmation n'a pas pu être envoyé");
+                        }
+
+
                         // redirection après l'enregistrement
                         // 303 (SEE_OTHER) = "va lire cette autre adresse en GET", attendu par turbo après un form
                         return $this->redirectToRoute('app_commande_confirmation', [
@@ -112,7 +137,7 @@ final class CommandeController extends AbstractController
                         ], Response::HTTP_SEE_OTHER);
                     }
                 } catch (ExceptionInterface $e) {
-                    // IGN ne rép pas, erreur en haut du form (pa sliée à un champ) + trace dans le logger ss données perso
+                    // IGN ne rép pas, erreur en haut du form (pas liée à un champ) + trace dans le logger ss données perso
                     $form->addError(new FormError('Notre GPS fait la sieste ! Le calcul de la livraison est indisponible. Réessayez un peu plus tard'));
                     $logger->error('Commande : appel IGN impossible (' . $e::class . ')');
                 }

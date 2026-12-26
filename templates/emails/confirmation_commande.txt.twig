@@ -1,0 +1,23 @@
+{# .txt.twig = text , pas du HTML => donc pas besoin "d'échappement"  #}
+Bonjour {{ commande.utilisateur.prenom }},
+Nous avons bien reçu votre commande {{ commande.numero }}. Merci de votre confiance.
+
+VOTRE COMMANDE 
+Menu {{ commande.menu.titre }} pour {{ commande.nbPersonnes }} personnes
+
+LIVRAISON
+Le {{ commande.datePrestation|date("d/m/Y") }} à {{ commande.heureLivraison|date('H\\hi') }}
+{{ commande.adresseLivraison }}, {{ commande.villeLivraison }}
+
+PRIX
+Menu : {{ commande.prixMenu|number_format(2, ',', ' ') }} €
+Livraison : {{ commande.prixLivraison|number_format(2, ',', ' ') }} €
+Total à payer : {{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }} €
+
+Votre commande doit encore être validée par notre équipe.
+
+Pour toute question, vous pouvez nous écrire via la page Contact du site.
+
+À très bientôt,
+Julie et José
+Vite & Gourmand, traiteur à Bordeaux

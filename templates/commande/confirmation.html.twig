@@ -10,7 +10,7 @@
                 <div class="col-lg-6">
 
                     <h1 class="text-center mb-4">Merci {{ commande.utilisateur.prenom }}, c'est noté ! </h1>
-                    <p>Votre commande a bien été enregistrée. Vous allez recevoir un email de la part de Vite &amp; Gourmand !</p>
+                    <p>Votre commande a bien été enregistrée.</p>
 
                     <h2 class="h4 mt-4">Votre commande</h2>
                     <p>Le numéro de votre commande : {{ commande.numero }}</p>
@@ -23,8 +23,8 @@
                 
                     {# rix depuis la bdd #}
                     <h2 class="h4 mt-4">Prix</h2>
-                    <p>Menu : {{ commande.prixMenu|number_format(2, ',', ' ') }} &nbsp;€</p>
-                    <p>Livraison : {{ commande.prixLivraison|number_format(2, ',', ' ') }} &nbsp;€</p>
+                    <p>Menu : {{ commande.prixMenu|number_format(2, ',', ' ') }}&nbsp;€</p>
+                    <p>Livraison : {{ commande.prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
                     <p class="fw-bold">Total à payer : {{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</p>
 
                     <p class="mt-5"><a class="btn btn-primary" href="{{ path('app_home') }}">Retour à l'accueil</a></p>
