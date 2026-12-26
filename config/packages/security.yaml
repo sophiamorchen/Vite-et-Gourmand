@@ -22,7 +22,7 @@ security:
             form_login: # active le FormLoginAuthenticator (connexion par formulaire) -> Symfony intercepte l'envoi du form, avant mon contrôleur : 
                 login_path: app_connexion # route de la PAGE de connexion (GET)
                 check_path: app_connexion # route qui RECOIT l'envoi du form (POST)
-                enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion
+                enable_csrf: true # vérifie le jeton anti-CSRF à chaque envoi du formulaire de connexion, dont l'id par défaut est authenticate (voir csrf.yaml)
             logout: # active la déconnexion
                 path: /deconnexion # aller sur cette adresse = être déconnecté
 
