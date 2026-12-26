@@ -16,18 +16,11 @@ use App\Service\CalculPrixMenu;
 use App\Service\CalculLivraison;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; // toutes les erreurs du client HTTP (geocodage en panne etc... )
 use Psr\Log\LoggerInterface; // le logger de symfony (écrit dans var/log/dev.log en local)
-use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\CommandeRepository;
+use App\Service\EnregistrementCommande;
 use Symfony\Component\Mailer\MailerInterface; // service qui envoie les mails
 use Symfony\Bridge\Twig\Mime\TemplatedEmail; // un email dont le texte vient d'un template Twig
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface; // l'envoie du mail a échoué
-
-
-
-
-
-
-
 
 final class CommandeController extends AbstractController
 {
@@ -38,7 +31,7 @@ final class CommandeController extends AbstractController
     // route accessible aux personnes connectées uniquement
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
     #[IsGranted('IS_AUTHENTICATED')]
-    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger, EntityManagerInterface $em, MailerInterface $mailer): Response
+    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculLivraison $calculLivraison, LoggerInterface $logger, MailerInterface $mailer, EnregistrementCommande $enregistrementCommande): Response
     {
 
         $commande = new Commande();
@@ -54,7 +47,6 @@ final class CommandeController extends AbstractController
             if ($horaireJourChoisi->getHeureOuverture() === null) { // lundi = null en bdd
                 $form->get('datePrestation')->addError(new FormError('Le ' . $jourChoisi . ' nos casseroles font la grasse matinée, choisissez un autre jour'));
             } else {
-
                 $heureChoisie = $commande->getHeureLivraison()->format('H:i');
                 $ouverture = $horaireJourChoisi->getHeureOuverture()->format('H:i');
                 $fermeture = $horaireJourChoisi->getHeureFermeture()->format('H:i');
@@ -75,10 +67,6 @@ final class CommandeController extends AbstractController
             }
 
             if ($form->isValid()) {
-                // recalcul côté serveur : pas de prix affiché par JS (modifiable dans le nav)
-                // menu = celui choisi dans la liste du form (pas forcément celui de l'url)
-                $montantsMenu = $calculPrixMenu->calculer($commande->getMenu(), $commande->getNbPersonnes()); // getNbPersonne forcément juste, on est dans le second isValid(), verif déjà faite
-
                 // code postal : champ mapped = false donc pas dans $commande, donc lu dans le fomr directement
                 $codePostal = $form->get('codePostal')->getData();
                 $adresseComplete = $commande->getAdresseLivraison() . ' ' . $codePostal . ' ' . $commande->getVilleLivraison();
@@ -92,24 +80,10 @@ final class CommandeController extends AbstractController
                     } else {
                         $prixLivraison = $calculLivraison->calculerPrixLivraison($geoInfos);
 
-                        // champs NOT NULL que le form remplit pas
-                        $commande->setDateCommande(new \DateTimeImmutable());
                         $commande->setUtilisateur($this->getUser());
 
-                        // number_format renvoie le prixMenuFinalCentimes en string, puis conversion en DECIMAL fait par la BDD !
-                        // montantsMenu renvoie le tableau que retourne la methode calculer de la classe CalculPrixMenu
-                        // reconversion en euros ici : 
-                        $commande->setPrixMenu(number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', ''));
-                        $commande->setPrixLivraison(number_format($prixLivraison, 2, '.', ''));
-
-                        //numero de la commande
-                        $commande->setNumero('VG-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3))));
-
-                        // mise à jour du stock
-                        $menuChoisi = $commande->getMenu();
-                        $menuChoisi->setStock($menuChoisi->getStock() - $commande->getNbPersonnes());
-                        $em->persist($commande);
-                        $em->flush();
+                        // service EnregistrerCommande : 
+                        $enregistrementCommande->enregistrerCommande($commande, $prixLivraison);
 
                         // mail de confirmation, après le flush() : la commande est déjà enregistrée si l'envoi échoue
                         // doc : https://symfony.com/doc/7.4/mailer.html
@@ -122,13 +96,12 @@ final class CommandeController extends AbstractController
 
                         try {
                             $mailer->send($email);
-                            $this->addFlash('success', 'Un email de confirmation vient de vous être envoyé')
+                            $this->addFlash('success', 'Un email de confirmation vient de vous être envoyé');
                         } catch (TransportExceptionInterface $e) {
                             // trace sans données personnelles : l'id et le type d'erreur 
                             $logger->error('Échec envoi mail de commande (commande ' . $commande->getId() . ' ) : ' . $e::class);
                             $this->addFlash('warning', "Votre commande est bien enregistrée, mais l'email de confirmation n'a pas pu être envoyé");
                         }
-
 
                         // redirection après l'enregistrement
                         // 303 (SEE_OTHER) = "va lire cette autre adresse en GET", attendu par turbo après un form
@@ -149,9 +122,7 @@ final class CommandeController extends AbstractController
         ]);
     }
 
-
-    // page de confirmation, après l'enregistrement
-    // {numero} : le numero de la commande, pas l'id qui en dit trop
+    // page de confirmation, après enregistrement
     #[Route('/commande/{numero}', name: 'app_commande_confirmation', methods: ['GET'])]
     #[IsGranted('IS_AUTHENTICATED')]
     public function confirmation(string $numero, CommandeRepository $commandeRepository): Response
@@ -174,7 +145,6 @@ final class CommandeController extends AbstractController
         );
     }
 
-
     // Morceau de HTML du prix, demandé par le JS de la page de commande (fetch)
     // Route à part : la page affiche le formulaire, ce morceau n'affiche que le prix
     #[Route('/menus/{id}/commander/prix', name: 'app_commande_prix', methods: ['GET'])]
@@ -182,9 +152,10 @@ final class CommandeController extends AbstractController
     public function prix(Menu $menu, Request $request, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
     {
 
-        // ?nbPersonnes=13 dans l'adresse ; si vide ou pas un entier -> null (au lieu d'une erreur 400 (bad request)) -> 0
+        // ?nbPersonnes=13 dans l'adresse 
+        // si vide ou pas un entier -> null (au lieu d'une erreur 400 (bad request)) -> 0
         // filter() : vendor/symfony/http-foundation/InputBag.php ; FILTER_NULL_ON_FAILURE = renvoyer null si la valeur n'est pas valide
-        // remplacé getInt() par filter() : Pourquoi ? pour la fonction connect et calculer() dans prix_commande_controller.js. pas de nbPersonne sélectionné = erreur 
+        // remplacé getInt() par filter() : Pourquoi ? => pour la fonction connect et calculer() dans prix_commande_controller.js : pas de nbPersonne sélectionné = erreur 
         $nbPersonnesChoisi = $request->query->filter('nbPersonnes', 0, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0;
 
         // TABLEAU : prixSansReductionCentimes, reductionCentimes, prixMenuFinalCentimes
@@ -202,7 +173,6 @@ final class CommandeController extends AbstractController
 
         // morceau vide -> pas d'adresse -> pas d'appel à l'IGN inutile
         // code postal : mauvais format -> pas d'appel non plus
-
         $adresseComplete = null;
         $codePostalInvalide = false;
         if ($adresse !== '' && $codePostal !== '' && $ville !== '') {
@@ -234,11 +204,9 @@ final class CommandeController extends AbstractController
                 // trace pour moi, sans données perso de l'utilisateur : $e->getMessage() contient l'url = bad
                 // $e::class = seulement le type de l'erreur (ex: TransportException)
                 // doc : https://symfony.com/doc/7.4/logging.html#logging-a-message
-
                 $logger->error('Calcul de livraison : Appel IGN impossible (' . $e::class . ')');
             }
         }
-
 
         // pas de base.html.twig : seulement le morceau (comme menu/_cartes.html.twig)
         return $this->render('commande/_prix.html.twig', [
