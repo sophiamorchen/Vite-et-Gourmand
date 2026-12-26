@@ -22,8 +22,8 @@ class EnregistrementCommande
         // recalcul côté serveur : pas le prix affiché par JS (modifiable dans le nav)
         // menu = celui choisi dans la liste(select) du form (pas forcément celui de l'url)
         $montantsMenu = $this->calculPrixMenu->calculer($menu, $commande->getNbPersonnes());
-        $commande->setPrixMenu(number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', ' '));
-        $commande->setPrixLivraison(number_format($prixLivraison, 2, '.', ' ')); // prix deja en euros dans la classe CalculLivraison
+        $commande->setPrixMenu(number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', ''));
+        $commande->setPrixLivraison(number_format($prixLivraison, 2, '.', '')); // prix deja en euros dans la classe CalculLivraison
 
         $commande->setDateCommande(new \DateTimeImmutable());
 
