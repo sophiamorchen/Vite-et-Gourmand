@@ -6,16 +6,16 @@
     <section class="py-5">
         <div class="container-fluid vg-container text-center">
             {# titre du menu chargé par symfo à partir du {id} de l'URL #}
-            <h1 class="mb-5">Menu {{ menu.titre }}</h1>
+            <h1 class="mb-md-5 mb-3">Menu {{ menu.titre }}</h1>
             {# Bloc 1 Description du menu #} 
-            <div class="row justify-content-center mb-5">
+            <div class="row justify-content-center mb-md-5 mb-1">
                 <div class="col-lg-8">
-                    <h2 class="h5 fw-bold text-uppercase">Description du menu</h2>
+                    <h2 class="h6 fw-bold text-uppercase">Description du menu</h2>
                     <p>{{ menu.description }}</p>
                 </div>
             </div>
             {# Bloc 2 Images du menu #} 
-            <div class="row g-4 m-5">
+            <div class="row g-4 m-2 m-md-4">
                 {# ordre d'affichage voulu : 2e photo (entrée), 1ere (ensemble), 3e (dessert) #}
                 {# [1, 0, 2] = position dans la liste ; la 1re position vaut 0 #}
                 {% for positionImg in [1, 0, 2] %}
@@ -37,14 +37,14 @@
                         <span class="badge vg-etiquette">Régime - {{ menu.regime.nom }}</span>
                         <span class="badge vg-etiquette">Minimum - {{ menu.nbPersonneMinimum }} personnes</span>
                     </p>
-                    <p>Commandes encore possibles : {{ menu.stock }}</p>
+                    <p>Encore disponible pour : {{ menu.stock }} personnes</p>
                 </div>
                 <div class="col-md-6 text-md-end">
                     <p><span class="fs-3 fw-bold"> {{ menu.prix|number_format(2, ',', ' ') }}&nbsp;€</span> pour {{ menu.nbPersonneMinimum }} personnes</p>
                 </div>
             </div>
             {# Bloc 4 Cards du menus #} 
-            <h2 class="h5 fw-bold text-uppercase mb-4">Composition du menu</h2>
+            <h2 class="h5 fw-bold text-uppercase mt-4 mt-md-0 mb-4">Composition du menu</h2>
             <div class="row g-4">
                 {# carte = valeur de plat.type dans la base ; nomCarte = titre affiché #}
                 {% for carte, nomCarte in {'entrée': 'Entrée', 'plat': 'Plat', 'dessert': 'Dessert'} %}
@@ -94,7 +94,7 @@
                 </div>
             </div>
             <div class="mt-5">
-                <a href="#" class="btn btn-primary btn-lg px-5">Commander ce menu</a>
+                <a href="{{ path('app_commande', {id: menu.id}) }}" class="btn btn-primary btn-lg px-5">Commander ce menu</a>
             </div>
         </div>
     </section>

@@ -1,11 +1,19 @@
 # Enable stateless CSRF protection for forms and logins/logouts
-framework:
-    form:
-        csrf_protection:
-            token_id: submit
 
-    csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+
+# pour les formulaires
+framework:
+    form: # réglage du composant Form (mes formulaires : "...Type")
+        csrf_protection:
+            token_id: submit # cette ligne donne un nom aux jetons de mes formulaires. La liste ci dessous dit que ce nom est vérifié sans session.
+
+
+# Par défaut, un jeton est vérifié avec la session. Ceux dont l'identifiant est dans stateless_token_ids sont vérifiés sans.
+# /!\ ce fichier dit : si un jeton porte l'un de ces 3 id, vérifie le sans session
+# stateless : sans session (seulement pour les jetons CSRF)
+# stateless ne porte que sur la vérif des jetons CSRF de ces 3 id. Verif qui se fait sans rien ranger dans la session
+    csrf_protection: # réglages généraux des jetons CSRF
+        stateless_token_ids: # liste des id (noms côté serveur) : Symfo lit l'id pour savoir comment frabriquer et verifier le jeton (ces jeton seront vérifiés SANS session)
+            - submit # forms Type (grâce à la ligne token_id: submit au-dessus)
+            - authenticate # form de connexion (id utilisé par défaut par le composant Security ) => templates/connexion/index.html.twig ligne 28 : csrf_token('authenticate')
+            - logout # la deconnexion (enable_csrf dans logout de security.yaml :  désactivé par défaut, donc pas utilisé, mon logout n'a pas "enable csrf")

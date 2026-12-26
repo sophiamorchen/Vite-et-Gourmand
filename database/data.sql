@@ -61,18 +61,18 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, rol
 
 INSERT INTO menu (titre, description, prix, stock, nb_personne_minimum, conditions, theme_id, regime_id) VALUES
     ('de Pâques', 'Un repas de printemps pour fêter Pâques
-en famille.', 280.00, 5 , 8, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 280.00, 40 , 8, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 2, 3),
-    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 140.00, 5, 4, 'Commande au minimum 7 jours avant la prestation.
+    ('du Marché', 'Les produits de saison du marché Victor Hugo, en trois services.', 140.00, 40, 4, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 1),
     ('de Noël', 'Un repas exceptionnel pour fêter Noël
-en famille.', 270.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
+en famille.', 270.00, 40 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 1, 3),
-    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 600.00, 9 , 20, 'Commande au minimum 7 jours avant la prestation.
+    ('réception', 'Buffet salé et sucré pour vos anniversaires et mariages.', 600.00, 200 , 20, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 4, 3),
-    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 180.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
+    ('Végan', 'Des produits selectionnés avec soin pour faire chavirer vos papilles.', 180.00, 40 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 2),
-    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 210.00, 5 , 6, 'Commande au minimum 7 jours avant la prestation.
+    ('sans Gluten', 'De succulents produits de saison qui respectent vos besoins', 210.00, 40 , 6, 'Commande au minimum 7 jours avant la prestation.
 À conserver au réfrigérateur (0 à 4 °C), à consommer sous 24 h.', 3, 4);
 
 INSERT INTO menu_plat(menu_id, plat_id) VALUES

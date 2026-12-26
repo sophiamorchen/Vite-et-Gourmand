@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commander le menu {{ menu.titre }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+
+    <section class="py-5">
+        <div class="container-fluid vg-container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Commander le menu {{ menu.titre }}</h1>
+                    <h2 class="h4">Vos coordonnées</h2>
+                    <p>{{ app.user.prenom }}</p>
+                    <p>{{ app.user.nom }}</p>
+                    <p>{{ app.user.email }}</p>
+                    <p>{{ app.user.telephone }}</p>
+                    {{ form_start(form, {attr: {'data-controller': 'prix-commande', 'data-action': 'change->prix-commande#calculer'}}) }} {# <form method="post" data-controller="prix-commande" data-action="change->prix-commande#calculer"> relie le form au controlleur #}
+                    {{ form_widget(form) }} {#  tous les champs + leurs labels #}
+                    <h2 class="h4">Récapitulatif</h2>
+
+                    {# rempli par le js #}
+                    <div id="recap-prix" role="status"> {# Aria: role="status" : défini une région dynamique : cette div, où _prix.html.twig => injecté par JS avec fetch : A CHAQUE "change". Lu par le lecteur d'écran quand JS remplace cette partie#}
+                        <p>Le prix sera calculé à l'envoi de la commande</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Commander</button>
+                    {{ form_end(form) }} {#  </form> #}
+                </div>
+            </div>
+        </div>
+         
+    </section>
+{% endblock %}
