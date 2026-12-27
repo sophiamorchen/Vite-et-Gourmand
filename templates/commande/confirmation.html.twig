@@ -27,7 +27,10 @@
                     <p>Livraison : {{ commande.prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
                     <p class="fw-bold">Total à payer : {{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</p>
 
-                    <p class="mt-5"><a class="btn btn-primary" href="{{ path('app_home') }}">Retour à l'accueil</a></p>
+                    <p class="mt-5 d-flex flex-wrap justify-content-center gap-3">
+                        <a class="btn btn-primary" href="{{ path('app_mes_commandes') }}">Voir mes commandes</a>
+                        <a class="btn btn-outline-dark" href="{{ path('app_home') }}">Retour à l'accueil</a>
+                    </p>
 
                 </div>
             </div>

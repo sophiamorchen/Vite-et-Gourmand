@@ -37,10 +37,13 @@
                     </ul>
                     <ul class="navbar-nav">
                         {% if app.user %}
-                            {% if app.user.prenom %}
-                                <li class="nav-item"><span class="navbar-text d-block">Compte de {{ app.user.prenom }}</span></li>
+                            {#  si prenom : "Compte de lili", sinon (ex:employé, crée avec email, sans prénom : "Mon compte") "~ : colle deux textes ( le "." de php)#}
+                            {% set texteCompte = app.user.prenom ? 'Compte de ' ~ app.user.prenom : "Mon compte" %}
+                            {% if is_granted('ROLE_UTILISATEUR') %}
+                                <li class="nav-item"><a class="nav-link{% if route == 'app_mes_commandes' %} active {% endif %}" {% if route == 'app_mes_commandes' %} aria-current="page"{% endif %} href="{{ path('app_mes_commandes') }}">{{ texteCompte }}</a></li>
                             {% else %}
-                                <li class="nav-item"><span class="navbar-text d-block">Mon compte</span></li> 
+                                {# employe et admin : eux n'ont pas d'espace "Mes commandes" #}
+                                <li class="nav-item navbar-text d-block">{{ texteCompte }}</li> 
                             {% endif %}
                             {# _logout_main : route créée par Symfony (logout dans security.yaml ) #}
                             <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}">Déconnexion</a></li>

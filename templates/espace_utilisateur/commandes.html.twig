@@ -6,7 +6,46 @@
     <section class="py-5">
         <div class="container-fluid vg-container">
             <h1 class="mb-4">Mes commandes</h1>
-            <p>La liste de vos commandes arrive bientôt</p>
+            {% if commandes %}
+                <ul class="row g-4 list-unstyled mb-0">
+                    {% for commande in commandes %}
+                        {# 1 carte par ligne , 2 dès 992 (LG) #}
+                        <li class="col-lg-6">
+                            {# overflow-hidden pour les coins des photos qui dépassent de la card, qui a deja les bords arrondis #}
+                            <div class="card h-100 bg-white border-0 overflow-hidden">
+                                <div class="row g-0 h-100">
+                                    {# partie 1 : 1ere photo du menu (sur tél : au dessus) #}
+                                    <div class="col-sm-4">
+                                        {% set image = commande.menu.images|first %}
+                                        {% if image %}
+                                            <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 h-100 vg-card-img">
+                                        {% endif %}
+                                    </div>
+                                    {# partie 2 : Infos de la commande #}
+                                    <div class="col-sm-8">
+                                        <div class="card-body d-flex flex-column h-100 p-4">
+                                            <h2 class="h5 fw-bold mb-1">Menu {{ commande.menu.titre }}</h2>
+                                            <p class="small mb-2">Commande n° {{ commande.numero }}</p>
+                                            {#  visually-hidden -> pour lecteurs d'écran #}
+                                            <p class="mb-3"><span class="visually-hidden">Statut : </span><span class="badge vg-etiquette text-wrap">{{ commande.statut }}</span></p>
+                                            <p class="mb-1">Le {{ commande.datePrestation|date('d/m/Y') }} à {{ commande.heureLivraison|date('H\\hi') }}</p>
+                                            <p class="mb-1">À {{ commande.villeLivraison|capitalize }}</p>
+                                            <p class="mb-3">Pour {{ commande.nbPersonnes }} personnes</p>
+                                            {#  mt-auto : pousse le reste en bas de la carte #}
+                                            <p class="border-top mt-auto pt-3 mb-0 d-flex justify-content-between"><span>Total</span><span class="fw-bold">{{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p class="mt-3 d-flex justify-content-center"><a href="{{ path('app_menus') }}" class="btn btn-primary">Retour aux menus</a></p>
+
+            {% else %}
+                <p>Vous n'avez pas encore de commandes à votre actif chez nous. N'attendez plus !</p>
+                <p><a href="{{ path('app_menus') }}" class="btn btn-primary">Voir nos menus</a></p>
+            {% endif %}    
         </div>
     </section>
 {% endblock %}
