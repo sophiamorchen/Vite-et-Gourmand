@@ -45,8 +45,8 @@
                                 {# employe et admin : eux n'ont pas d'espace "Mes commandes" #}
                                 <li class="nav-item navbar-text d-block">{{ texteCompte }}</li> 
                             {% endif %}
-                            {# _logout_main : route créée par Symfony (logout dans security.yaml ) #}
-                            <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}">Déconnexion</a></li>
+                            {# _logout_main : route créée par Symfony (logout dans security.yaml ) <a href=""> = GET !!! /!\ Turbo préfetch et deconnecte/ferme la session avant meme de jeter la réponse#}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}" data-turbo-prefetch="false">Déconnexion</a></li>
                         {% else %}
                             <li class="nav-item"><a class="nav-link{% if route == 'app_connexion' %} active{% endif %}" {% if route == 'app_connexion' %} aria-current="page"{% endif %} href="{{ path('app_connexion') }}">Connexion</a></li>
                             <li class="nav-item"><a class="nav-link{% if route == 'app_inscription' %} active{% endif %}" {% if route == 'app_inscription' %} aria-current="page"{% endif %} href="{{ path('app_inscription') }}">Inscription</a></li>
