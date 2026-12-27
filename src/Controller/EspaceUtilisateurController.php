@@ -9,6 +9,13 @@ use App\Repository\CommandeRepository;
 
 final class EspaceUtilisateurController extends AbstractController
 {
+    #[Route('/mon-compte', name: 'app_mon_compte', methods: ['GET'])]
+    public function compte(): Response
+    {
+        // rien à envoyer, le template lit la personne connectée avec la session / app.user
+        return $this->render('espace_utilisateur/compte.html.twig');
+    }
+
     #[Route('/mon-compte/commandes', name: 'app_mes_commandes', methods: ['GET'])]
     public function commandes(CommandeRepository $commandeRepository): Response
     {

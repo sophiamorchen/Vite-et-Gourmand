@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - {{ parent() }} {% endblock %}
+
+{% block body %}
+
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <h1 class="mb-4">Mon compte</h1>
+
+            <div class="row g-4">
+                {# bloc 1 : info ; ?? = si la valeur est null, affiche le texte à droite #}
+                <div class="col-lg-8">
+                    <div class="card h-100 bg-white border-0">
+                        <div class="card-body p-4">
+                            <h2 class="h5 fw-bold mb-3">Mes informations</h2>
+                            <p class="mb-2">Prénom : {{ app.user.prenom ?? 'non renseigné' }}</p>
+                            <p class="mb-2">Nom : {{ app.user.nom ?? 'non renseigné' }}</p>
+                            <p class="mb-2">Adresse email :  {{ app.user.email ?? 'non renseigné' }}</p>
+                            <p class="mb-2">Téléphone : {{ app.user.telephone ?? 'non renseigné' }}</p>
+                            <p class="mb-0">Adresse : {{ app.user.adresse ?? 'non renseigné' }} {{ app.user.codePostal }} {{ app.user.ville|capitalize }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# bloc 2 : accès aux commandes #}
+
+                <div class="col-lg-4">
+                    <div class="card h-100 bg-white border-0">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h2 class="h5 fw-bold mb-3">Mes commandes</h2>
+                            <p>Retrouvez toutes vos commandes et leur statut.</p>
+                            <a href="{{ path('app_mes_commandes') }}" class="btn btn-primary mt-auto align-self-center">Voir mes commandes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </section>
+
+{% endblock %}
