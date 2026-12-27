@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commande {{ commande.numero }} - {{ parent() }} {% endblock %}
+
+{% block body %}
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <p><a href="{{ path('app_mes_commandes') }}">Retour à mes commandes</a></p>
+            <h1 class="mb-2">Commande n° {{ commande.numero }}</h1>
+            {# "ms"-2 a remplacé "ml"-2  -> version pour les langues écrites de droite à gauche, "margin left" devenait faux, => margin start (ms) -> "mr"(right) devient "me" (end)#}
+            <p class="mb-4">Passée le {{ commande.dateCommande|date('d/m/Y') }} à {{ commande.dateCommande|date('H\\hi') }}
+                <span class="visually-hidden">Statut : </span><span class="badge vg-etiquette text-wrap ms-2">{{ commande.statut }}</span></p>
+
+            <div class="row g-4">
+
+                {# bloc 1 : photo, menu et livraison 2/3 de la largeur dès 992px #}
+                <div class="col-lg-8">
+                    <div class="card h-100 bg-white border-0 overflow-hidden">
+                        <div class="row g-0 h-100">
+                            <div class="col-sm-5">
+                                {% set image = commande.menu.images|first %}
+                                {% if image %}
+                                    <img src="{{ asset(image.cheminImg) }}" alt="{{ image.texteAlt }}" class="w-100 h-100 vg-card-img">
+                                {% endif %}
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="card-body p-4">
+                                    <h2 class="h5 fw-bold mt-2">Menu {{ commande.menu.titre }}</h2>
+                                    <p>Pour {{ commande.nbPersonnes }} personnes</p>
+                                    <h2 class="h5 fw-bold mt-4">Livraison</h2>
+                                    <p class="mb-1">Le {{ commande.datePrestation|date('d/m/Y') }} à {{ commande.heureLivraison|date('H\\hi') }}</p>
+                                    <p class="mb-0">{{ commande.adresseLivraison }},  {{ commande.villeLivraison|capitalize }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Bloc 2 : Les prix enregistrés avec la commande (1/3 de la largeur) #}
+                <div class="col-lg-4">
+                    <div class="card h-100 bg-white border-0">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h2 class="h5 fw-bold mb-3">Prix</h2>
+                            {# prixMenu vient de la commande, pas de commande.menu.prix => le prix affiché reste celui que le client a accepté (cas où l'entreprise changerait les prix) #}
+                            <p class="d-flex justify-content-between mb-2"><span>Menu</span><span>{{ commande.prixMenu|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                            <p class="d-flex justify-content-between"><span>Livraison</span><span>{{ commande.prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                            <p class="d-flex justify-content-between border-top pt-3 mt-auto mb-0 fw-bold"><span>Total</span><span>{{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

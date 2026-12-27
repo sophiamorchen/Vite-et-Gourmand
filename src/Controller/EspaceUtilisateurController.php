@@ -20,4 +20,24 @@ final class EspaceUtilisateurController extends AbstractController
             'commandes' => $commandes
         ]);
     }
+
+    // détail d'une commande
+    #[Route('/mon-compte/commandes/{numero}', name: 'app_ma_commande', methods: ['GET'])]
+    public function detail(string $numero, CommandeRepository $commandeRepository): Response
+    {
+        // unseul résultat, ou null
+        $commande = $commandeRepository->findOneBy([
+            'numero' => $numero, // vient de l'adresse
+            'utilisateur' => $this->getUser() // vient de la session
+        ]);
+
+        // numero inconnu, ou de quelqu'un d'autre : meme réponse
+        if ($commande === null) {
+            throw $this->createNotFoundException('Commande introuvable'); // 404 custom
+        }
+
+        return $this->render('espace_utilisateur/detail.html.twig', [
+            'commande' => $commande
+        ]);
+    }
 }

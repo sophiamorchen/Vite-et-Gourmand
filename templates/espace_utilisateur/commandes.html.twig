@@ -32,7 +32,9 @@
                                             <p class="mb-1">À {{ commande.villeLivraison|capitalize }}</p>
                                             <p class="mb-3">Pour {{ commande.nbPersonnes }} personnes</p>
                                             {#  mt-auto : pousse le reste en bas de la carte #}
-                                            <p class="border-top mt-auto pt-3 mb-0 d-flex justify-content-between"><span>Total</span><span class="fw-bold">{{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                                            <p class="border-top mt-auto pt-3 mb-3 d-flex justify-content-between"><span>Total</span><span class="fw-bold">{{ (commande.prixMenu + commande.prixLivraison)|number_format(2, ',', ' ') }}&nbsp;€</span></p>
+                                            {# visually-hidden : qqun peut parcourir la page de lien en lien, ainsi elle ne lit pas "Voir le détail" a chaques fois, mais sait de quelle commande il s'agit #}
+                                            <a href="{{ path('app_ma_commande', {numero: commande.numero}) }}" class="btn btn-outline-dark">Voir le détail <span class="visually-hidden">de la commande {{ commande.numero }}</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -40,7 +42,7 @@
                         </li>
                     {% endfor %}
                 </ul>
-                <p class="mt-3 d-flex justify-content-center"><a href="{{ path('app_menus') }}" class="btn btn-primary">Retour aux menus</a></p>
+                <p class="mt-5 d-flex justify-content-center"><a href="{{ path('app_menus') }}" class="btn btn-primary">Retour aux menus</a></p>
 
             {% else %}
                 <p>Vous n'avez pas encore de commandes à votre actif chez nous. N'attendez plus !</p>
