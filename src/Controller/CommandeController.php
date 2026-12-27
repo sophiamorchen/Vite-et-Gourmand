@@ -28,9 +28,9 @@ final class CommandeController extends AbstractController
     // doc : https://symfony.com/doc/7.4/doctrine.html#automatically-fetching-objects-entityvalueresolver
     #[Route('/menus/{id}/commander', name: 'app_commande', methods: ['GET', 'POST'])] // Get affiche le form, Post recupère ce qui a été tapé
 
-    // route accessible aux personnes connectées uniquement
+    // route accessible aux utilisateurs uniquement. Si un employé ou José veulent passer commande, ils devront se créer un compte utilisateur (avec adresse, gsm, etc...)
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
-    #[IsGranted('IS_AUTHENTICATED')]
+    #[IsGranted('ROLE_UTILISATEUR')]
     public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculLivraison $calculLivraison, LoggerInterface $logger, MailerInterface $mailer, EnregistrementCommande $enregistrementCommande): Response
     {
 
@@ -124,7 +124,7 @@ final class CommandeController extends AbstractController
 
     // page de confirmation, après enregistrement
     #[Route('/commande/{numero}', name: 'app_commande_confirmation', methods: ['GET'])]
-    #[IsGranted('IS_AUTHENTICATED')]
+    #[IsGranted('ROLE_UTILISATEUR')]
     public function confirmation(string $numero, CommandeRepository $commandeRepository): Response
     {
         // des DEUX conditions : ce numero ET cette personne connectée
@@ -148,7 +148,7 @@ final class CommandeController extends AbstractController
     // Morceau de HTML du prix, demandé par le JS de la page de commande (fetch)
     // Route à part : la page affiche le formulaire, ce morceau n'affiche que le prix
     #[Route('/menus/{id}/commander/prix', name: 'app_commande_prix', methods: ['GET'])]
-    #[IsGranted('IS_AUTHENTICATED')]
+    #[IsGranted('ROLE_UTILISATEUR')]
     public function prix(Menu $menu, Request $request, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
     {
 
