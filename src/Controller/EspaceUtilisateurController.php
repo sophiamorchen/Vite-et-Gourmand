@@ -93,10 +93,10 @@ final class EspaceUtilisateurController extends AbstractController
             return $this->redirectToRoute('app_ma_commande', ['numero' => $numero], Response::HTTP_SEE_OTHER);
         }
 
-        // 4. OK, on annule (commande reste existante -> avis, stats etc..)
+        // 4. OK, on annule et on remet le stock à jour (commande reste existante en base -> avis, stats etc..)
         $commande->setStatut('annulée');
         $menu = $commande->getMenu();
-        $menu->setStock($menu->getStock() - $commande->getNbPersonnes());
+        $menu->setStock($menu->getStock() + $commande->getNbPersonnes());
         $em->flush(); // UPDTAE de la commande ET du menu
 
         $this->addFlash('success', 'Votre commande a bien été annulée.');
