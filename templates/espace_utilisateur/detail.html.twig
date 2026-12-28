@@ -48,6 +48,16 @@
                     </div>
                 </div>
             </div>
+            {# on ne montre que le bouton si "en attente" (vérification de confort, la vraie verif se fait dans le controller. Ici, on peut modifier le html et annuler une autre commande en changeant le numero nous meme (f12) #}
+            {% if commande.statut == 'en attente' %}
+                {#  data-turbo-confirm : Turbo pose la question avant d'envoyer #}
+                <form action="{{ path('app_annuler_commande', {numero: commande.numero}) }}" method="post" class="mt-4" data-turbo-confirm="Voulez vous vraiment annuler cette commande ?">
+                    {# https://symfony.com/doc/7.4/security/csrf.html#generating-and-checking-csrf-tokens-manually #}
+                    <input type="hidden" name="_token" value="{{ csrf_token('annuler-commande') }}">
+                    <button type="submit" class="btn btn-outline-dark">Annuler ma commande</button>
+                </form>
+            {% endif %}
+
         </div>
     </section>
 {% endblock %}
