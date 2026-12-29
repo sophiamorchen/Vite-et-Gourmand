@@ -40,7 +40,7 @@ final class CommandeController extends AbstractController
         $form->handleRequest($request); // en POST : lit ce qui est envoyé et appelle les setters (setLivraison ...)
         if ($form->isSubmitted() && $form->isValid()) {
             // vérification horaires + min de pers (service commun avec la modif)
-            $verificationCommande->verifier($form, $commande);
+            $verificationCommande->verifierHoraireEtNbPersonnes($form, $commande);
 
             //stock du menu choisi
             $stockMenu = $commande->getMenu()->getStock();

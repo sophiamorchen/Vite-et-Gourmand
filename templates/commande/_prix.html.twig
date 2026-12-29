@@ -16,7 +16,7 @@
 
 {# 5 cas : code postal faux, adresse incomplète , IGN ne rép pas , inrtrouvable , trouvée #}
 {% if codePostalInvalide %}
-    <p>Prix de la livraison : code postal à corriger (5 chiffres).</p>
+    <p>Prix de la livraison : le code postal est incorrect, veuillez le vérifier... </p>
 {% elseif adresseComplete is null %}
     
     <p>Où dressons-nous la table ? Complétez votre adresse pour connaître le prix de la livraison.</p>
