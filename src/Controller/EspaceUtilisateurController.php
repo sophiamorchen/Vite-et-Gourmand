@@ -188,40 +188,4 @@ final class EspaceUtilisateurController extends AbstractController
             'form' => $form,
         ]);
     }
-
-    // morceau de HTML : adresse trouvée par l'IGN + prix de livraison
-    // appelé par le JS de la page "modifier ma commande", n'enregistre rien
-    #[Route('/mon-compte/adresse-livraison', name: 'app_adresse_livraison', methods: ['GET'])]
-    public function adresseLivraison(Request $request, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
-    {
-        // info de l'url
-        $adresse = trim($request->query->getString('adresse'));
-        $codePostal = trim($request->query->getString('codePostal'));
-        $ville = trim($request->query->getString('ville'));
-
-        $adresseComplete = $adresse !== '' && $ville !== '' && preg_match('/^\d{5}$/', $codePostal) === 1;
-
-        $geoInfos = null;
-        $prixLivraison = null;
-        $erreurGeoCodage = false;
-        if ($adresseComplete) {
-            try {
-                $geoInfos = $calculLivraison->getGeoInfos($adresse . ' ' . $codePostal . ' ' . $ville);
-                if ($geoInfos !== null) {
-                    $prixLivraison = $calculLivraison->calculerPrixLivraison($geoInfos);
-                }
-            } catch (ExceptionInterface $e) {
-                $erreurGeoCodage = true;
-                // seulement le type d'erreur, pas d'autres infos sensibles liées à l'adresse client
-                $logger->error('Adresse de livraison : appel IGN impossible(' . $e::class . ')');
-            }
-        }
-        // seulement le morceau, pas une page entière
-        return $this->render('espace_utilisateur/_adresse_livraison.html.twig', [
-            'adresseComplete' => $adresseComplete,
-            'geoInfos' => $geoInfos,
-            'prixLivraison' => $prixLivraison,
-            'erreurGeocodage' => $erreurGeoCodage,
-        ]);
-    }
 }

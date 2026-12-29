@@ -17,15 +17,16 @@ export default class extends Controller {
         // this.element = le form. FormData lit tous les champs
         const donnees = new FormData(this.element);
 
-        // à gauche : nom attendu par adresseLivraison() de EspaceUtilisateurController; à droite : name du champ ds le html
+        // à gauche : nom attendu par prix(); à droite : name du champ ds le html
         const params = new URLSearchParams({
             adresse: donnees.get('modifier_commande[adresseLivraison]'),
             codePostal: donnees.get('modifier_commande[codePostal]'),
             ville: donnees.get('modifier_commande[villeLivraison]'),
+            nbPersonnes: donnees.get('modifier_commande[nbPersonnes]'),
         });
 
-        // /!\ meme chemin que #[Route] de adresseLivraison() : à changer ici aussi si la route change 
-        fetch('/mon-compte/adresse-livraison?' + params.toString())
+        // dataset.url = attribut data-url du form, écrit par twig avec path()
+        fetch(this.element.dataset.url + '?' + params.toString())
             .then(reponse => reponse.text())
             .then(html => {
                 // innerHtml : OK car le HTML vient du serveur + twig échappe les données

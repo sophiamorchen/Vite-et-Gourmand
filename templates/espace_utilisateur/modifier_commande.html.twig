@@ -9,12 +9,12 @@
                     <h1 class="mb-4">Modifier ma commande n° {{ commande.numero }}</h1>
                     <p>Menu {{ commande.menu.titre }} (non modifiable)</p>
 
-                    {{ form_start(form, {attr: {'data-controller': 'adresse-livraison', 'data-action': 'change->adresse-livraison#afficher'}}) }} {# form method post #}
+                    {{ form_start(form, {attr: {'data-controller': 'adresse-livraison', 'data-action': 'change->adresse-livraison#afficher', 'data-url': path('app_commande_prix', {id: commande.menu.id})}}) }} {# form method post #}
                     {{ form_widget(form) }} {# form label + champ #}  
 
                     {# Aria: role="status" : défini une région dynamique : cette div, injectée par JS avec fetch : A CHAQUE "change" : Lu par le lecteur d'écran#}
                     <div id="recap-adresse" role="status">
-                        <p>Si vous changez d'adresse, le prix de la livraison sera recalculé.</p>
+                        <p>Le prix sera recalculé à l'enregistrement.</p>
                     </div>
                     <button type="submit" class="btn btn-primary">Enregistrer</button>
                     {{ form_end(form) }} {# /form #}
