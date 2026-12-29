@@ -28,7 +28,7 @@
                                             <h2 class="h5 fw-bold mb-1">Menu {{ commande.menu.titre }}</h2>
                                             <p class="small mb-2">Commande n° {{ commande.numero }}</p>
                                             {#  visually-hidden -> pour lecteurs d'écran #}
-                                            <p class="mb-3"><span class="visually-hidden">Statut : </span><span class="badge vg-etiquette text-wrap">{{ commande.statut }}</span></p>
+                                            <p class="mb-3"><span class="visually-hidden">Statut : </span><span class="badge {{ commande.statut == "annulée" ? 'text-bg-danger' : 'vg-etiquette' }} text-wrap">{{ commande.statut }}</span></p>
                                             <p class="mb-1">Le {{ commande.datePrestation|date('d/m/Y') }} à {{ commande.heureLivraison|date('H\\hi') }}</p>
                                             <p class="mb-1">À {{ commande.villeLivraison|capitalize }}</p>
                                             <p class="mb-3">Pour {{ commande.nbPersonnes }} personnes</p>

@@ -40,7 +40,7 @@
                             {#  si prenom : "Compte de lili", sinon (ex:employé, crée avec email, sans prénom : "Mon compte") "~ : colle deux textes ( le "." de php)#}
                             {% set texteCompte = app.user.prenom ? 'Compte de ' ~ app.user.prenom : "Mon compte" %}
                             {% if is_granted('ROLE_UTILISATEUR') %}
-                                <li class="nav-item"><a class="nav-link{% if route in ['app_mon_compte', 'app_mes_commandes', 'app_ma_commande', 'app_modifier_compte'] %} active {% endif %}" {% if route == 'app_mon_compte' %} aria-current="page"{% endif %} href="{{ path('app_mon_compte') }}">{{ texteCompte }}</a></li>
+                                <li class="nav-item"><a class="nav-link{% if route in ['app_mon_compte', 'app_mes_commandes', 'app_ma_commande', 'app_modifier_compte', 'app_modifier_commande'] %} active {% endif %}" {% if route == 'app_mon_compte' %} aria-current="page"{% endif %} href="{{ path('app_mon_compte') }}">{{ texteCompte }}</a></li>
                             {% else %}
                                 {# employe et admin : eux n'ont pas d'espace "Mes commandes" #}
                                 <li class="nav-item navbar-text d-block">{{ texteCompte }}</li> 

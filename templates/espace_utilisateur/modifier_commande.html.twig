@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier ma commande n° {{ commande.numero }} - {{ parent() }} {% endblock %}
+{% block body %} 
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <p><a href="{{ path('app_ma_commande', {numero: commande.numero}) }}">Retour à ma commande</a></p>
+                    <h1 class="mb-4">Modifier ma commande n° {{ commande.numero }}</h1>
+                    <p>Menu {{ commande.menu.titre }} (non modifiable)</p>
+
+                    {{ form_start(form) }} {# form method post #}
+                    {{ form_widget(form) }} {# form label + champ #}  
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    {{ form_end(form) }} {# /form #}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

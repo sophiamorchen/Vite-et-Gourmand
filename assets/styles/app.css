@@ -75,6 +75,11 @@ font-face : définit la police du site, chargée par mon site
     max-width: 1440px;
 }
 
+/* TURBO PROGRESS BAR */
+.turbo-progress-bar {
+    background: #0dcaf0;
+}
+
 /*---------------------NAVBAR------------------------------*/
 /* deux classes parce que autant de critères que .navbar[data-bs-theme=dark] de BS (=> égalité). Ici app.css gagne car chargé après  */
 .navbar.vg-navbar {

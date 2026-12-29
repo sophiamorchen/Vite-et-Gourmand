@@ -74,7 +74,7 @@ class Commande
         return $this->adresseLivraison;
     }
 
-    public function setAdresseLivraison(string $adresseLivraison): static
+    public function setAdresseLivraison(?string $adresseLivraison): static
     {
         $this->adresseLivraison = $adresseLivraison;
 
@@ -146,7 +146,7 @@ class Commande
         return $this->villeLivraison;
     }
 
-    public function setVilleLivraison(string $villeLivraison): static
+    public function setVilleLivraison(?string $villeLivraison): static
     {
         $this->villeLivraison = $villeLivraison;
 
@@ -158,7 +158,7 @@ class Commande
         return $this->nbPersonnes;
     }
 
-    public function setNbPersonnes(int $nbPersonnes): static
+    public function setNbPersonnes(?int $nbPersonnes): static
     {
         $this->nbPersonnes = $nbPersonnes;
 

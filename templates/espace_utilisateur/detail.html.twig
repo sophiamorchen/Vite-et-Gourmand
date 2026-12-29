@@ -8,7 +8,7 @@
             <h1 class="mb-2">Commande n° {{ commande.numero }}</h1>
             {# "ms"-2 a remplacé "ml"-2  -> version pour les langues écrites de droite à gauche, "margin left" devenait faux, => margin start (ms) -> "mr"(right) devient "me" (end)#}
             <p class="mb-4">Passée le {{ commande.dateCommande|date('d/m/Y') }} à {{ commande.dateCommande|date('H\\hi') }}
-                <span class="visually-hidden">Statut : </span><span class="badge vg-etiquette text-wrap ms-2">{{ commande.statut }}</span></p>
+                <span class="visually-hidden">Statut : </span><span class="badge {{ commande.statut == 'annulée' ? 'text-bg-danger' : 'vg-etiquette ' }} text-wrap ms-2">{{ commande.statut }}</span></p>
 
             <div class="row g-4">
 
@@ -50,12 +50,17 @@
             </div>
             {# on ne montre que le bouton si "en attente" (vérification de confort, la vraie verif se fait dans le controller. Ici, on peut modifier le html et annuler une autre commande en changeant le numero nous meme (f12) #}
             {% if commande.statut == 'en attente' %}
-                {#  data-turbo-confirm : Turbo pose la question avant d'envoyer #}
-                <form action="{{ path('app_annuler_commande', {numero: commande.numero}) }}" method="post" class="mt-4" data-turbo-confirm="Voulez vous vraiment annuler cette commande ?">
-                    {# https://symfony.com/doc/7.4/security/csrf.html#generating-and-checking-csrf-tokens-manually #}
-                    <input type="hidden" name="_token" value="{{ csrf_token('annuler-commande') }}">
-                    <button type="submit" class="btn btn-outline-dark">Annuler ma commande</button>
-                </form>
+                <div class="d-flex flex-row justify-content-around">
+                    {# lien GET : ouvre la page de modif #}
+                    <a href="{{ path('app_modifier_commande', {numero: commande.numero}) }}" class="btn btn-primary mt-4 m-1">Modifier ma commande</a>
+                    {#  data-turbo-confirm : Turbo pose la question avant d'envoyer #}
+                    <form action="{{ path('app_annuler_commande', {numero: commande.numero}) }}" method="post" data-turbo-confirm="Voulez vous vraiment annuler cette commande ?">
+                        {# https://symfony.com/doc/7.4/security/csrf.html#generating-and-checking-csrf-tokens-manually #}
+                        <input type="hidden" name="_token" value="{{ csrf_token('annuler-commande') }}">
+                        <button type="submit" class="btn btn-danger mt-4 m-1">Annuler ma commande</button>
+                    </form>
+                </div>
+                
             {% endif %}
 
         </div>
