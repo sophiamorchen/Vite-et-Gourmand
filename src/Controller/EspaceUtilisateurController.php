@@ -16,6 +16,7 @@ use App\Service\EnregistrementCommande;
 use App\Service\CalculLivraison;
 use Psr\Log\LoggerInterface; // écrit dans var/log/dev.log
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; //toutes les erreurs du clientHttp (IGN en panne ....)
+use App\Repository\SuiviRepository;
 
 final class EspaceUtilisateurController extends AbstractController
 {
@@ -59,7 +60,7 @@ final class EspaceUtilisateurController extends AbstractController
 
     // détail d'une commande
     #[Route('/mon-compte/commandes/{numero}', name: 'app_ma_commande', methods: ['GET'])]
-    public function detail(string $numero, CommandeRepository $commandeRepository): Response
+    public function detail(string $numero, CommandeRepository $commandeRepository, SuiviRepository $suiviRepository): Response
     {
         // unseul résultat, ou null
         $commande = $commandeRepository->findOneBy([
@@ -71,9 +72,14 @@ final class EspaceUtilisateurController extends AbstractController
         if ($commande === null) {
             throw $this->createNotFoundException('Commande introuvable'); // 404 custom
         }
+        $suivis = $suiviRepository->findBy(
+            ['commande' => $commande],
+            ['dateHeure' => 'ASC']
+        );
 
         return $this->render('espace_utilisateur/detail.html.twig', [
-            'commande' => $commande
+            'commande' => $commande,
+            'suivis' => $suivis,
         ]);
     }
 

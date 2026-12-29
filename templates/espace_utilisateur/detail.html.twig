@@ -48,6 +48,24 @@
                     </div>
                 </div>
             </div>
+            {#  suivi : si le statut de la COMMANDE n'est plus en attente ET qu'il y a des suivis (entité Suivi) (règle ECF) #}
+            {% if commande.statut != 'en attente' and suivis %}
+                <div class="card bg-white border-0 mt-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-3">Suivi de la commande</h2>
+                        <ol class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-6 g-4 mb-0">
+                            {% for suivi in suivis %}
+                                <li class="col">
+                                    <div class="vg-etape pt-3">
+                                        <p class="fw-bold mb-1">{{ suivi.statut }}</p>
+                                        <p class="small mb-0">Le {{ suivi.dateHeure|date('d/m/Y') }} à {{ suivi.dateHeure|date('H\\hi') }}</p>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                </div>
+            {% endif %}
             {# on ne montre que le bouton si "en attente" (vérification de confort, la vraie verif se fait dans le controller. Ici, on peut modifier le html et annuler une autre commande en changeant le numero nous meme (f12) #}
             {% if commande.statut == 'en attente' %}
                 <div class="d-flex flex-row justify-content-around">

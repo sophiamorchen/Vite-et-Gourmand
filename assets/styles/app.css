@@ -184,3 +184,8 @@ font-face : définit la police du site, chargée par mon site
     outline: 2px solid var(--vg-dark);
     outline-offset: 2px;
 }
+
+/* SUIVI COMMANDE */
+.vg-etape {
+    border-top: 3px solid var(--vg-dark);
+}

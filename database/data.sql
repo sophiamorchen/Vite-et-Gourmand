@@ -129,7 +129,6 @@ INSERT INTO commande (numero, adresse_livraison, ville_livraison, code_postal, d
      'terminée', FALSE, NULL, 1, 2);
 
 INSERT INTO suivi (statut, date_heure, commande_id) VALUES
-    ('en attente',            '2026-03-20 10:15:00', 1),
     ('accepté',               '2026-03-21 09:00:00', 1),
     ('en préparation',        '2026-04-04 14:00:00', 1),
     ('en cours de livraison', '2026-04-05 11:15:00', 1),
