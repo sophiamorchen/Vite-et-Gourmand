@@ -8,7 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface; // L'objet qui reçoit les ->add() (builder)
-use Symfony\Component\OptionsResolver\OptionsResolver; // Pour régler data_class
+use Symfony\Component\OptionsResolver\OptionsResolver; // Pour régler data_class ("qui" reçoit les données, ici Utilisateur)
 use Symfony\Component\Validator\Constraints as Assert; // pose les règles lors du remplissage d'un form spécifique, vérifiées lors d'un "isValid"
 
 // différent d'un inscriptionType : pas les même champs, pas la même suite, pers déjà connectée
@@ -16,6 +16,7 @@ class ModifierCompteType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // ici on a mis les type, au lieu de : null => symfony devine type grâce à l'entité Utilisateur
         $builder
             ->add('prenom', TextType::class, [
                 'label' => 'Prénom',

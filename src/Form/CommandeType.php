@@ -15,7 +15,8 @@ class CommandeType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // widget -> single_text : affiche un seul champ de saisie(heure et/ou date)
+        // widget(par défaut, pas necéssaire mais je le met quand meme) -> single_text : affiche un seul champ de saisie(date : un seul champ pour le jour+mois+année et/ou heure: un seul champ pour heure+minute)
+        // null en second arg ? symfony devine le type. form relié à commande par data_class, donc symfo regarde comment la props et déclarée dans l'entité
         $builder
             ->add('adresseLivraison', null, [
                 'label' => 'Adresse de livraison',
@@ -39,7 +40,6 @@ class CommandeType extends AbstractType
                     new Assert\Regex('/^\d{5}$/', message: 'Petit souci de recette, un code postal doit contenir ni plus ni moins de 5 chiffres')
                 ],
             ])
-            // si je définis des options de champ, je met NULL en 2nd arg pour le type, deviné par symfony si null
             ->add('datePrestation', null, [
                 'widget' => 'single_text',
                 'label' => 'Date de la prestation',
