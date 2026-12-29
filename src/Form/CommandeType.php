@@ -33,7 +33,6 @@ class CommandeType extends AbstractType
                 ]
             ])
             ->add('codePostal', TextType::class, [
-                'mapped' => false, // pas de propriété code postal dans commande
                 'label' => 'Code Postal',
                 'constraints' => [
                     new Assert\NotBlank(), // CP = obligatoire

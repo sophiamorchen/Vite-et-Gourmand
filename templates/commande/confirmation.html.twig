@@ -19,7 +19,7 @@
                     <h2 class="h4 mt-4">Livraison</h2>
                     {# date H\\hi = 12h20 #}
                     <p>Arrivée de notre livreur à votre porte le {{ commande.datePrestation|date('d/m/y') }} à {{ commande.heureLivraison|date('H\\hi') }}</p>
-                    <p>Votre adresse de livraison : {{ commande.adresseLivraison }} à {{ commande.villeLivraison }} </p>
+                    <p>Votre adresse de livraison : {{ commande.adresseLivraison }}, {{ commande.codePostal }} {{ commande.villeLivraison }} </p>
                 
                     {# rix depuis la bdd #}
                     <h2 class="h4 mt-4">Prix</h2>

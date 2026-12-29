@@ -31,10 +31,9 @@ class ModifierCommandeType extends AbstractType
                 ],
             ])
             ->add('codePostal', TextType::class, [
-                'mapped' => false, // pas de props code postal dans Commande
-                'required' => false, // accepte un champ vide
-                'label' => 'Code Postal (à remplir si vous changez l\'adresse ou la ville)',
+                'label' => 'Code Postal',
                 'constraints' => [
+                    new Assert\NotBlank(),
                     new Assert\Regex('/^\d{5}$/', message: 'Le code postal doit contenir 5 chiffres'),
                 ],
             ])

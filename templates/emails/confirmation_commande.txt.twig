@@ -7,7 +7,7 @@ Menu {{ commande.menu.titre }} pour {{ commande.nbPersonnes }} personnes
 
 LIVRAISON
 Le {{ commande.datePrestation|date("d/m/Y") }} à {{ commande.heureLivraison|date('H\\hi') }}
-{{ commande.adresseLivraison }}, {{ commande.villeLivraison }}
+{{ commande.adresseLivraison }}, {{ commande.codePostal }} {{ commande.villeLivraison }}
 
 PRIX
 Menu : {{ commande.prixMenu|number_format(2, ',', ' ') }} €

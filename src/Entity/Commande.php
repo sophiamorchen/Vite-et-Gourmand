@@ -35,6 +35,9 @@ class Commande
     #[ORM\Column(length: 255)]
     private ?string $villeLivraison = null;
 
+    #[ORM\Column(length: 5)]
+    private ?string $codePostal = null;
+
     #[ORM\Column]
     private ?int $nbPersonnes = null;
 
@@ -149,6 +152,17 @@ class Commande
     public function setVilleLivraison(?string $villeLivraison): static
     {
         $this->villeLivraison = $villeLivraison;
+
+        return $this;
+    }
+    public function getCodePostal(): ?string
+    {
+        return $this->codePostal;
+    }
+
+    public function setCodePostal(?string $codePostal): static
+    {
+        $this->codePostal = $codePostal;
 
         return $this;
     }

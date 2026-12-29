@@ -28,7 +28,7 @@
                                     <p>Pour {{ commande.nbPersonnes }} personnes</p>
                                     <h2 class="h5 fw-bold mt-4">Livraison</h2>
                                     <p class="mb-1">Le {{ commande.datePrestation|date('d/m/Y') }} à {{ commande.heureLivraison|date('H\\hi') }}</p>
-                                    <p class="mb-0">{{ commande.adresseLivraison }},  {{ commande.villeLivraison|capitalize }}</p>
+                                    <p class="mb-0">{{ commande.adresseLivraison }}, {{ commande.codePostal }}  {{ commande.villeLivraison|capitalize }}</p>
                                 </div>
                             </div>
                         </div>

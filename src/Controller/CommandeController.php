@@ -49,9 +49,7 @@ final class CommandeController extends AbstractController
             }
 
             if ($form->isValid()) {
-                // code postal : champ mapped = false donc pas dans $commande, donc lu dans le fomr directement
-                $codePostal = $form->get('codePostal')->getData();
-                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $codePostal . ' ' . $commande->getVilleLivraison();
+                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $commande->getCodePostal() . ' ' . $commande->getVilleLivraison();
 
                 // meme calcul que dans prix() : geocodage puis prix de livraison
                 try {

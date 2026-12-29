@@ -131,12 +131,12 @@ final class EspaceUtilisateurController extends AbstractController
         // 3. le form reçoit une commande déjà remplie : 
         $form = $this->createForm(ModifierCommandeType::class, $commande);
 
-        // ancien nb de pers, gardé avant hadleRequest le remplace
+        // ancien nb de pers, gardé avant que handleRequest le remplace
         $ancienNbPersonnes = $commande->getNbPersonnes();
 
-        // anvienne adresse + ville
         $ancienneAdresse = $commande->getAdresseLivraison();
         $ancienneVille = $commande->getVilleLivraison();
+        $ancienCodePostal = $commande->getCodePostal();
 
         // 4. en post : lit les champs et les met dans $commande (avec les setters)
         $form->handleRequest($request);
@@ -152,19 +152,12 @@ final class EspaceUtilisateurController extends AbstractController
                 $form->get('nbPersonnes')->addError(new FormError('Mission impossible, chef ! Pour cette commande, nous pouvons régaler ' . $stockDisponible . ' personnes au maximum.'));
             }
 
-            // adresse ou ville changé ? -> true ou false
-            $adresseChangee = $commande->getAdresseLivraison() !== $ancienneAdresse || $commande->getVilleLivraison() !== $ancienneVille;
-            // le code postal lu dans le form car pas dans Commande
-            $codePostal = $form->get('codePostal')->getData(); // null si champ vide
-
-            // nouvelle adresse sans code postal
-            if ($adresseChangee && $codePostal === null) {
-                $form->get('codePostal')->addError(new FormError("Votre adresse ayant changé, il nous faut aussi votre code postal."));
-            }
+            // adresse, ville ou CP changé ? -> true ou false
+            $adresseChangee = $commande->getAdresseLivraison() !== $ancienneAdresse || $commande->getVilleLivraison() !== $ancienneVille || $commande->getCodePostal() !== $ancienCodePostal;
 
             // nouvelle adresse et toujours pas d'erreur : recalcul prix livraison
             if ($adresseChangee && $form->isValid()) {
-                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $codePostal . ' ' . $commande->getVilleLivraison();
+                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $commande->getCodePostal() . ' ' . $commande->getVilleLivraison();
                 try {
                     $geoInfos = $calculLivraison->getGeoInfos($adresseComplete);
                     if ($geoInfos === null) {
