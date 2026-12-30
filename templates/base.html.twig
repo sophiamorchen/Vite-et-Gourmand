@@ -37,13 +37,16 @@
                     </ul>
                     <ul class="navbar-nav">
                         {% if app.user %}
-                            {% if app.user.prenom %}
-                                <li class="nav-item"><span class="navbar-text d-block">Compte de {{ app.user.prenom }}</span></li>
+                            {#  si prenom : "Compte de lili", sinon (ex:employé, crée avec email, sans prénom : "Mon compte") "~ : colle deux textes ( le "." de php)#}
+                            {% set texteCompte = app.user.prenom ? 'Compte de ' ~ app.user.prenom : "Mon compte" %}
+                            {% if is_granted('ROLE_UTILISATEUR') %}
+                                <li class="nav-item"><a class="nav-link{% if route in ['app_mon_compte', 'app_mes_commandes', 'app_ma_commande', 'app_modifier_compte', 'app_modifier_commande'] %} active {% endif %}" {% if route == 'app_mon_compte' %} aria-current="page"{% endif %} href="{{ path('app_mon_compte') }}">{{ texteCompte }}</a></li>
                             {% else %}
-                                <li class="nav-item"><span class="navbar-text d-block">Mon compte</span></li> 
+                                {# employe et admin : eux n'ont pas d'espace "Mes commandes" #}
+                                <li class="nav-item navbar-text d-block">{{ texteCompte }}</li> 
                             {% endif %}
-                            {# _logout_main : route créée par Symfony (logout dans security.yaml ) #}
-                            <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}">Déconnexion</a></li>
+                            {# _logout_main : route créée par Symfony (logout dans security.yaml ) <a href=""> = GET !!! /!\ Turbo préfetch et deconnecte/ferme la session avant meme de jeter la réponse#}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}" data-turbo-prefetch="false">Déconnexion</a></li>
                         {% else %}
                             <li class="nav-item"><a class="nav-link{% if route == 'app_connexion' %} active{% endif %}" {% if route == 'app_connexion' %} aria-current="page"{% endif %} href="{{ path('app_connexion') }}">Connexion</a></li>
                             <li class="nav-item"><a class="nav-link{% if route == 'app_inscription' %} active{% endif %}" {% if route == 'app_inscription' %} aria-current="page"{% endif %} href="{{ path('app_inscription') }}">Inscription</a></li>

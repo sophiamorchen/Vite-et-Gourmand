@@ -34,8 +34,9 @@ export default class extends Controller {
         const donnees = new FormData(this.element);
 
         // 2. garder que les chanps qui servent à calculer le prix (prix() : CommandeController)
+        // à gauche : nom attendu par prix(), à droite : name du champ dans le HTML: symfo crée le form et écrit commande[nomDuChamp]
         const params = new URLSearchParams({
-            nbPersonnes: donnees.get('commande[nbPersonnes]'), // à gauche : nom attendu par prix(), à droite : name du champ dans le HTML: symfo crée le form et écrit commande[nomDuChamp]
+            nbPersonnes: donnees.get('commande[nbPersonnes]'),
             adresse: donnees.get('commande[adresseLivraison]'),
             codePostal: donnees.get('commande[codePostal]'),
             ville: donnees.get('commande[villeLivraison]'),

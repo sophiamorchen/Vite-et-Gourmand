@@ -93,9 +93,12 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-5">
-                <a href="{{ path('app_commande', {id: menu.id}) }}" class="btn btn-primary btn-lg px-5">Commander ce menu</a>
-            </div>
+            {# si "pas connecté" ou si utilisateur : OK  (/!\ pas protégé, adresse peut être tapée à la main => 403 #}
+            {% if not app.user or is_granted('ROLE_UTILISATEUR') %}
+                <div class="mt-5">
+                    <a href="{{ path('app_commande', {id: menu.id}) }}" class="btn btn-primary btn-lg px-5">Commander ce menu</a>
+                </div>
+            {% endif %}
         </div>
     </section>
 

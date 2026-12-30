@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Donner mon avis - {{ parent() }}{% endblock %}
+{% block body %}
+    <section class="py-5">
+        <div class="container-fluid vg-container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <p><a href="{{ path('app_ma_commande', {numero: commande.numero}) }}">Retour à ma commande</a></p>
+                    <h1 class="mb-4">Donner mon avis</h1>
+                    <p>Menu {{ commande.menu.titre }}, commande n° {{ commande.numero }}</p>
+
+                    {{ form_start(form) }}
+                    {{ form_widget(form) }}
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
