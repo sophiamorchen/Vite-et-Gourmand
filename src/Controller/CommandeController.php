@@ -135,7 +135,6 @@ final class CommandeController extends AbstractController
         // ?nbPersonnes=13 dans l'adresse 
         // si vide ou pas un entier -> null (au lieu d'une erreur 400 (bad request)) -> 0
         // filter() : vendor/symfony/http-foundation/InputBag.php ; FILTER_NULL_ON_FAILURE = renvoyer null si la valeur n'est pas valide
-        // remplacé getInt() par filter() : Pourquoi ? => pour la fonction connect et calculer() dans prix_commande_controller.js : pas de nbPersonne sélectionné = erreur 
         $nbPersonnesChoisi = $request->query->filter('nbPersonnes', 0, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0;
 
         // $montantsMenu devient [prixSansReductionCentimes, reductionCentimes, prixMenuFinalCentimes]
@@ -193,6 +192,7 @@ final class CommandeController extends AbstractController
             'nbPersonnes' => $nbPersonnesChoisi,
             'montantsMenu' => $montantsMenu,
             'adresseComplete' => $adresseComplete,
+            'codePostal' => $codePostal,
             'geoInfos' => $geoInfos,
             'codePostalInvalide' => $codePostalInvalide,
             'prixLivraison' => $prixLivraison,
