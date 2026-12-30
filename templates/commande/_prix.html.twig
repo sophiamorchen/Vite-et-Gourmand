@@ -27,6 +27,16 @@
     <p>Prix de la livraison : adresse à vérifier.</p>
 {% else %}
     {# label = l'adresse renvoyée par geocodage #}
-    <p>Adresse de livraison : {{ geoInfos.properties.label }}</p>
-    <p class="fw-bold">Prix pour la livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p>Adresse trouvée : <span class="fw-bold">{{ geoInfos.properties.label }}</span></p>
+    {# code postal de l'IGN différent de celui tapé par utilisateur #}
+    {% if codePostal !== geoInfos.properties.postcode %}
+        <p class="alert alert-warning">Attention : vous avez indiqué le code postal {{ codePostal }}, mais l'adresse trouvée est {{ geoInfos.properties.postcode }}. Corrigez-le si besoin.</p>
+    {% endif %}
+    <div class="vg-conditions rounded p-2">
+        <p class="p-0">Vérifiez vos informations : l'adresse que vous avez renseignée dans le formulaire sera celle enregistrée pour la livraison. Si nous voyons des incohérences, nous vous contacterons directement.</p>
+    </div>
+    
+    <p class="fw-bold m-2">Prix de la livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p class="small">Facturation de 5 euros (majoré de 59 centimes
+        par kilomètre parcouru) si la livraison n’est pas dans la ville de bordeaux.</p>
 {% endif %} 
