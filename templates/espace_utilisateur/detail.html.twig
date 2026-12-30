@@ -81,6 +81,29 @@
                 
             {% endif %}
 
+            {% if commande.statut == 'terminée' and avis is null %}
+                <div class="card bg-white border-0 mt-4">
+                    <div class="card-body p-4">
+                        <p><a href="{{ path('app_donner_avis', {numero: commande.numero}) }}">Laissez-nous un avis !</a> Qu'il soit succulent ou un  peu moins, cela nous permet de nous améliorer dans tous les cas.</p>
+
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if avis %}
+                <div class="card bg-white border-0 mt-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-3">Votre avis</h2>
+                        <p class="mb-2"><span aria-hidden="true">{% for i in 1..5 %}{% if i <= avis.note %}★{% else %}☆{% endif %}{% endfor %}</span><span class="visually-hidden">Note : {{ avis.note }} sur 5</span></p>
+                        <p class="mb-0">{{ avis.description }}</p>
+                        {% if avis.statut == 'en attente' %}
+                            <p class="small mt-2 mb-0">Il sera publié après validation</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            
+
         </div>
     </section>
 {% endblock %}

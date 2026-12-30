@@ -17,6 +17,9 @@ use App\Service\CalculLivraison;
 use Psr\Log\LoggerInterface; // écrit dans var/log/dev.log
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface; //toutes les erreurs du clientHttp (IGN en panne ....)
 use App\Repository\SuiviRepository;
+use App\Repository\AvisRepository;
+use App\Entity\Avis;
+use App\Form\AvisType;
 
 final class EspaceUtilisateurController extends AbstractController
 {
@@ -58,9 +61,8 @@ final class EspaceUtilisateurController extends AbstractController
         ]);
     }
 
-    // détail d'une commande
     #[Route('/mon-compte/commandes/{numero}', name: 'app_ma_commande', methods: ['GET'])]
-    public function detail(string $numero, CommandeRepository $commandeRepository, SuiviRepository $suiviRepository): Response
+    public function detail(string $numero, CommandeRepository $commandeRepository, SuiviRepository $suiviRepository, AvisRepository $avisRepository): Response
     {
         // unseul résultat, ou null
         $commande = $commandeRepository->findOneBy([
@@ -76,10 +78,14 @@ final class EspaceUtilisateurController extends AbstractController
             ['commande' => $commande],
             ['dateHeure' => 'ASC']
         );
+        $avis = $avisRepository->findOneBy([
+            'commande' => $commande,
+        ]);
 
         return $this->render('espace_utilisateur/detail.html.twig', [
             'commande' => $commande,
             'suivis' => $suivis,
+            'avis' => $avis
         ]);
     }
 
@@ -95,7 +101,7 @@ final class EspaceUtilisateurController extends AbstractController
         if ($commande === null) {
             throw $this->createNotFoundException(('Commande introuvable')); // 404
         }
-        // 2. vérifie que la demande vient bien de mon formulaire (jeton anti csrf identique à celui du form) ? Sinon 
+        // 2. vérifie que la demande vient bien de mon formulaire (jeton anti csrf identique à celui du form)
         if (!$this->isCsrfTokenValid('annuler-commande', $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Jeton invalide'); // 403
         }
@@ -134,7 +140,7 @@ final class EspaceUtilisateurController extends AbstractController
             return $this->redirectToRoute('app_ma_commande', ['numero' => $numero], Response::HTTP_SEE_OTHER);
         }
 
-        // 3. le form reçoit une commande déjà remplie : 
+        // 3. le form reçoit la commande déjà remplie 
         $form = $this->createForm(ModifierCommandeType::class, $commande);
 
         // ancien nb de pers, gardé avant que handleRequest le remplace
@@ -144,10 +150,10 @@ final class EspaceUtilisateurController extends AbstractController
         $ancienneVille = $commande->getVilleLivraison();
         $ancienCodePostal = $commande->getCodePostal();
 
-        // 4. en post : lit les champs et les met dans $commande (avec les setters)
+        // 4. en post : lit les champs et les met dans $commande (setters)
         $form->handleRequest($request);
 
-        // 5. quand form envoyé et règles respectées
+        // 5. quand form envoyé + règles respectées
         if ($form->isSubmitted() && $form->isValid()) {
 
             // Service verificationCommande : 
@@ -190,6 +196,54 @@ final class EspaceUtilisateurController extends AbstractController
             }
         }
         return $this->render('espace_utilisateur/modifier_commande.html.twig', [
+            'commande' => $commande,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/mon-compte/commandes/{numero}/avis', name: 'app_donner_avis', methods: ['GET', 'POST'])]
+    public function donnerAvis(string $numero, Request $request, CommandeRepository $commandeRepository, AvisRepository $avisRepository, EntityManagerInterface $em): Response
+    {
+        $commande = $commandeRepository->findOneBy([
+            'numero' => $numero,
+            'utilisateur' => $this->getUser(),
+        ]);
+
+        if ($commande === null) {
+            throw $this->createNotFoundException("Commande introuvable");
+        }
+        // règle metier 1
+        if ($commande->getStatut() !== 'terminée') {
+            $this->addFlash('warning', 'Vous pourrez nous donner votre avis une fois votre commande terminée.');
+            return $this->redirectToRoute('app_ma_commande', ['numero' => $numero], Response::HTTP_SEE_OTHER);
+        }
+        // regle metier 2
+        $avisDejaDonne = $avisRepository->findOneBy(['commande' => $commande]);
+        if ($avisDejaDonne !== null) {
+            $this->addFlash('warning', 'Vous nous avez déjà donné votre avis pour cette commande');
+            return $this->redirectToRoute('app_ma_commande', ['numero' => $numero], Response::HTTP_SEE_OTHER);
+        }
+
+        // le form
+        $avis = new Avis;
+        $form = $this->createForm(AvisType::class, $avis);
+
+        $form->handleRequest($request); // lit les réponses et les met dans $avis
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // ce que le client de choisis pas :
+            $avis->setCommande($commande);
+            $avis->setStatut('en attente');
+
+            // INSERT
+            $em->persist($avis);
+            $em->flush();
+
+            $this->addFlash('success', 'Merci, votre avis sera publié dès que notre équipe l\'aura validé.');
+            return $this->redirectToRoute('app_ma_commande', ['numero' => $numero], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('espace_utilisateur/avis.html.twig', [
             'commande' => $commande,
             'form' => $form,
         ]);
