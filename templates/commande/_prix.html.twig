@@ -11,12 +11,12 @@
     {#  même format que dans _cartes.html.twig et detail.html.twig #}
     <p>Prix avant réduction : {{ (montantsMenu.prixSansReductionCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
     <p>Réduction (10% si applicable ) : {{ (montantsMenu.reductionCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
-    <p class="fw-bold">Prix final du menu : {{ (montantsMenu.prixMenuFinalCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p class="fw-bold">Prix du menu : {{ (montantsMenu.prixMenuFinalCentimes / 100)|number_format(2, ',', ' ') }}&nbsp;€</p>
 {% endif %}
 
 {# 5 cas : code postal faux, adresse incomplète , IGN ne rép pas , inrtrouvable , trouvée #}
 {% if codePostalInvalide %}
-    <p>Prix de la livraison : code postal à corriger (5 chiffres).</p>
+    <p>Prix de la livraison : le code postal est incorrect, veuillez le vérifier... </p>
 {% elseif adresseComplete is null %}
     
     <p>Où dressons-nous la table ? Complétez votre adresse pour connaître le prix de la livraison.</p>
@@ -28,5 +28,5 @@
 {% else %}
     {# label = l'adresse renvoyée par geocodage #}
     <p>Adresse de livraison : {{ geoInfos.properties.label }}</p>
-    <p>Prix pour la livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
+    <p class="fw-bold">Prix pour la livraison : {{ prixLivraison|number_format(2, ',', ' ') }}&nbsp;€</p>
 {% endif %} 

@@ -121,15 +121,14 @@ INSERT INTO image (chemin_img, texte_alt, menu_id) VALUES
     ('uploads/menus/sans-gluten-3.webp', 'Brownies au chocolat empilés, surmontés de framboises', 6);
 
 
-INSERT INTO commande (numero, adresse_livraison, ville_livraison, date_commande,
+INSERT INTO commande (numero, adresse_livraison, ville_livraison, code_postal, date_commande,
     date_prestation, heure_livraison, nb_personnes, prix_menu, prix_livraison,
     statut, pret_materiel, restitution_materiel, menu_id, utilisateur_id) VALUES
-    ('VG-7K3M9Q2X', '12 rue Sainte-Catherine', 'Bordeaux', '2026-03-20 10:15:00',
+    ('VG-7K3M9Q2X', '12 rue Sainte-Catherine', 'Bordeaux', '33000', '2026-03-20 10:15:00',
      '2026-04-05', '12:00:00', 8, 280.00, 0.00,
      'terminée', FALSE, NULL, 1, 2);
 
 INSERT INTO suivi (statut, date_heure, commande_id) VALUES
-    ('en attente',            '2026-03-20 10:15:00', 1),
     ('accepté',               '2026-03-21 09:00:00', 1),
     ('en préparation',        '2026-04-04 14:00:00', 1),
     ('en cours de livraison', '2026-04-05 11:15:00', 1),
@@ -144,12 +143,12 @@ INSERT INTO utilisateur (prenom, nom, ville, telephone, email, mot_de_passe, cod
     ('Lary', 'Épaltron', 'Bordeaux', '0600000004', 'lary.epaltron@test.fr', 'password_test', '33000', '6 rue du professeur', 3),
     ('Rita', 'Panfre', 'Bordeaux', '0600000005', 'rita.panfre@test.fr', 'password_test', '33000', '8 rue de la berge', 3);
 
-INSERT INTO commande (adresse_livraison, date_commande, date_prestation, heure_livraison, prix_menu, prix_livraison, ville_livraison, nb_personnes, numero, statut, pret_materiel, restitution_materiel, mode_contact, menu_id, utilisateur_id) VALUES
-    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 280.00, 00.00, 'Bordeaux', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
-    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 140.00, 00.00, 'Bordeaux', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
-    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 270.00, 00.00, 'Bordeaux', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 600.00, 00.00, 'Bordeaux', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
-    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 240.00, 00.00, 'Bordeaux', 8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
+INSERT INTO commande (adresse_livraison, date_commande, date_prestation, heure_livraison, prix_menu, prix_livraison, ville_livraison, code_postal, nb_personnes, numero, statut, pret_materiel, restitution_materiel, mode_contact, menu_id, utilisateur_id) VALUES
+    ('6 rue perdrix', '2026-02-23 09:30:21', '2026-03-01', '10:15:00', 280.00, 00.00, 'Bordeaux', '33000', 8, 'VG-6Z3M9Q2X', 'terminée', false, NULL, NULL, 1, (SELECT id FROM utilisateur WHERE email = 'annie.datrin@test.fr')),
+    ('6 rue du professeur', '2026-02-26 10:30:21', '2026-03-07', '19:15:00', 140.00, 00.00, 'Bordeaux','33000', 4, 'VG-8M3M9Q2X', 'terminée', false, NULL, NULL, 2, (SELECT id FROM utilisateur WHERE email = 'lary.epaltron@test.fr')),
+    ('8 rue de la berge', '2026-03-29 15:30:21', '2026-04-07', '20:00:00', 270.00, 00.00, 'Bordeaux', '33000', 6, 'VG-5X3M9Q2X', 'terminée', false, NULL, NULL, 3, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('8 rue de la berge', '2026-04-29 14:30:21', '2026-05-07', '16:00:00', 600.00, 00.00, 'Bordeaux', '33000', 20, 'VG-6J3M9Q2X', 'terminée', false, NULL, NULL, 4, (SELECT id FROM utilisateur WHERE email = 'rita.panfre@test.fr')),
+    ('10 avenue Jean Jaurès', '2026-05-29 07:30:21', '2026-06-07', '12:00:00', 240.00, 00.00, 'Bordeaux', '33000',  8, 'VG-6J9D9Q2X', 'terminée', false, NULL, NULL, 5, (SELECT id FROM utilisateur WHERE email = 'luc.brun@test.fr'));
 
 INSERT INTO avis (description, note, statut, commande_id) VALUES
     ('Très bon repas de Pâques, l''agneau était délicieux. Un peu de retard à la livraison.', 4, 'validé',  (SELECT id FROM commande WHERE numero = 'VG-6Z3M9Q2X')),

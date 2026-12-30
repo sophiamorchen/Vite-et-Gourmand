@@ -34,6 +34,9 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        # Tout l'espace uilisateur : adresse qui commencent par /mon-compte
+        # ^ = "commence par" -> couvre donc les pages telles que : /mon-compte/commandes etc... 
+        - { path: ^/mon-compte, roles: ROLE_UTILISATEUR }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 

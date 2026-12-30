@@ -80,6 +80,7 @@ CREATE TABLE commande(
     prix_menu DECIMAL(15, 2) NOT NULL,
     prix_livraison DECIMAL(15, 2) NOT NULL,
     ville_livraison VARCHAR(255) NOT NULL,
+    code_postal VARCHAR(5) NOT NULL,
     nb_personnes INT NOT NULL,
     numero VARCHAR(255) NOT NULL UNIQUE,
     statut VARCHAR(255) NOT NULL DEFAULT 'en attente' CHECK (statut IN ('en attente', 'accepté', 'en préparation', 'en cours de livraison', 'livré', 'en attente du retour de matériel', 'terminée', 'annulée')),

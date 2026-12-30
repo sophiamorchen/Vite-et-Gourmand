@@ -10,7 +10,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Entity\Commande;
 use App\Form\CommandeType;
 use Symfony\Component\HttpFoundation\Request; // La requête HTTP (ce qu'envoie le nav)
-use App\Repository\HoraireRepository;
+use App\Service\VerificationCommande;
 use Symfony\Component\Form\FormError; // erreur custom
 use App\Service\CalculPrixMenu;
 use App\Service\CalculLivraison;
@@ -28,10 +28,10 @@ final class CommandeController extends AbstractController
     // doc : https://symfony.com/doc/7.4/doctrine.html#automatically-fetching-objects-entityvalueresolver
     #[Route('/menus/{id}/commander', name: 'app_commande', methods: ['GET', 'POST'])] // Get affiche le form, Post recupère ce qui a été tapé
 
-    // route accessible aux personnes connectées uniquement
+    // route accessible aux utilisateurs uniquement. Si un employé ou José veulent passer commande, ils devront se créer un compte utilisateur (avec adresse, gsm, etc...)
     // doc : https://symfony.com/doc/7.4/security.html#securing-controllers-and-other-code
-    #[IsGranted('IS_AUTHENTICATED')]
-    public function index(Menu $menu, Request $request, HoraireRepository $horaireRepository, CalculLivraison $calculLivraison, LoggerInterface $logger, MailerInterface $mailer, EnregistrementCommande $enregistrementCommande): Response
+    #[IsGranted('ROLE_UTILISATEUR')]
+    public function index(Menu $menu, Request $request, VerificationCommande $verificationCommande, CalculLivraison $calculLivraison, LoggerInterface $logger, MailerInterface $mailer, EnregistrementCommande $enregistrementCommande): Response
     {
 
         $commande = new Commande();
@@ -39,26 +39,8 @@ final class CommandeController extends AbstractController
         $form = $this->createForm(CommandeType::class, $commande);
         $form->handleRequest($request); // en POST : lit ce qui est envoyé et appelle les setters (setLivraison ...)
         if ($form->isSubmitted() && $form->isValid()) {
-            //horaires
-            $jours = [1 => 'lundi', 2 => 'mardi', 3 => 'mercredi', 4 => 'jeudi', 5 => 'vendredi', 6 => 'samedi', 7 => 'dimanche'];
-            $jourChoisi = $jours[$commande->getDatePrestation()->format('N')]; // me donne le numero du jour de la semaine
-            $horaireJourChoisi = $horaireRepository->findOneBy(['jour' => $jourChoisi]);
-
-            if ($horaireJourChoisi->getHeureOuverture() === null) { // lundi = null en bdd
-                $form->get('datePrestation')->addError(new FormError('Le ' . $jourChoisi . ' nos casseroles font la grasse matinée, choisissez un autre jour'));
-            } else {
-                $heureChoisie = $commande->getHeureLivraison()->format('H:i');
-                $ouverture = $horaireJourChoisi->getHeureOuverture()->format('H:i');
-                $fermeture = $horaireJourChoisi->getHeureFermeture()->format('H:i');
-                if ($heureChoisie < $ouverture || $heureChoisie > $fermeture) {
-                    $form->get('heureLivraison')->addError(new FormError('Le ' . $jourChoisi . ' nos livreurs roulent seulement entre ' . $ouverture . ' et ' . $fermeture));
-                }
-            }
-            // min pers choisi
-            $nbPersonnesMinRequis = $commande->getMenu()->getNbPersonneMinimum();
-            if ($commande->getNbPersonnes() < $nbPersonnesMinRequis) {
-                $form->get('nbPersonnes')->addError(new FormError('Invitez les voisins !  Ce menu se commande à partir de ' . $nbPersonnesMinRequis . ' personnes minimum.'));
-            }
+            // vérification horaires + min de pers (service commun avec la modif)
+            $verificationCommande->verifierHoraireEtNbPersonnes($form, $commande);
 
             //stock du menu choisi
             $stockMenu = $commande->getMenu()->getStock();
@@ -67,9 +49,7 @@ final class CommandeController extends AbstractController
             }
 
             if ($form->isValid()) {
-                // code postal : champ mapped = false donc pas dans $commande, donc lu dans le fomr directement
-                $codePostal = $form->get('codePostal')->getData();
-                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $codePostal . ' ' . $commande->getVilleLivraison();
+                $adresseComplete = $commande->getAdresseLivraison() . ' ' . $commande->getCodePostal() . ' ' . $commande->getVilleLivraison();
 
                 // meme calcul que dans prix() : geocodage puis prix de livraison
                 try {
@@ -98,7 +78,7 @@ final class CommandeController extends AbstractController
                             $mailer->send($email);
                             $this->addFlash('success', 'Un email de confirmation vient de vous être envoyé');
                         } catch (TransportExceptionInterface $e) {
-                            // trace sans données personnelles : l'id et le type d'erreur 
+                            //dans le log : l'id de la commande + e::class => type d'erreur, pas d'autres infos liées à la demande client
                             $logger->error('Échec envoi mail de commande (commande ' . $commande->getId() . ' ) : ' . $e::class);
                             $this->addFlash('warning', "Votre commande est bien enregistrée, mais l'email de confirmation n'a pas pu être envoyé");
                         }
@@ -124,7 +104,7 @@ final class CommandeController extends AbstractController
 
     // page de confirmation, après enregistrement
     #[Route('/commande/{numero}', name: 'app_commande_confirmation', methods: ['GET'])]
-    #[IsGranted('IS_AUTHENTICATED')]
+    #[IsGranted('ROLE_UTILISATEUR')]
     public function confirmation(string $numero, CommandeRepository $commandeRepository): Response
     {
         // des DEUX conditions : ce numero ET cette personne connectée
@@ -148,7 +128,7 @@ final class CommandeController extends AbstractController
     // Morceau de HTML du prix, demandé par le JS de la page de commande (fetch)
     // Route à part : la page affiche le formulaire, ce morceau n'affiche que le prix
     #[Route('/menus/{id}/commander/prix', name: 'app_commande_prix', methods: ['GET'])]
-    #[IsGranted('IS_AUTHENTICATED')]
+    #[IsGranted('ROLE_UTILISATEUR')]
     public function prix(Menu $menu, Request $request, CalculPrixMenu $calculPrixMenu, CalculLivraison $calculLivraison, LoggerInterface $logger): Response
     {
 
@@ -158,7 +138,7 @@ final class CommandeController extends AbstractController
         // remplacé getInt() par filter() : Pourquoi ? => pour la fonction connect et calculer() dans prix_commande_controller.js : pas de nbPersonne sélectionné = erreur 
         $nbPersonnesChoisi = $request->query->filter('nbPersonnes', 0, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0;
 
-        // TABLEAU : prixSansReductionCentimes, reductionCentimes, prixMenuFinalCentimes
+        // $montantsMenu devient [prixSansReductionCentimes, reductionCentimes, prixMenuFinalCentimes]
         $montantsMenu = null; // null = pas de prix
         if ($nbPersonnesChoisi >= $menu->getNbPersonneMinimum()) {
             $montantsMenu = $calculPrixMenu->calculer($menu, $nbPersonnesChoisi);
@@ -201,8 +181,7 @@ final class CommandeController extends AbstractController
 
             } catch (ExceptionInterface $e) {
                 $erreurGeocodage = true;
-                // trace pour moi, sans données perso de l'utilisateur : $e->getMessage() contient l'url = bad
-                // $e::class = seulement le type de l'erreur (ex: TransportException)
+                //e::class donne que le type d'erreur, pas d'autres infos liées à la demande client
                 // doc : https://symfony.com/doc/7.4/logging.html#logging-a-message
                 $logger->error('Calcul de livraison : Appel IGN impossible (' . $e::class . ')');
             }

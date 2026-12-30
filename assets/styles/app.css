@@ -75,6 +75,11 @@ font-face : définit la police du site, chargée par mon site
     max-width: 1440px;
 }
 
+/* TURBO PROGRESS BAR */
+.turbo-progress-bar {
+    background: #0dcaf0;
+}
+
 /*---------------------NAVBAR------------------------------*/
 /* deux classes parce que autant de critères que .navbar[data-bs-theme=dark] de BS (=> égalité). Ici app.css gagne car chargé après  */
 .navbar.vg-navbar {
@@ -117,7 +122,7 @@ font-face : définit la police du site, chargée par mon site
 }
 
 
-/*---------------------PAGE MENUS + MENU DETAIL------------------------------*/
+/*---------------------PAGE MENUS + MENU DETAIL + ESPACE UTILISATEUR------------------------------*/
 .vg-card-img {
     /* aspect ratio = définit le rapport largeur/hauteur désiré*/
     /* cover = photo remplit le cadre sans être déformée + ce qui dépasse est coupé */
@@ -178,4 +183,9 @@ font-face : définit la police du site, chargée par mon site
 .form-control:focus-visible {
     outline: 2px solid var(--vg-dark);
     outline-offset: 2px;
+}
+
+/* SUIVI COMMANDE */
+.vg-etape {
+    border-top: 3px solid var(--vg-dark);
 }

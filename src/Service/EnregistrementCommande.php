@@ -20,7 +20,7 @@ class EnregistrementCommande
 
         // prix calculé à partir des infos de l'utilisateur
         // recalcul côté serveur : pas le prix affiché par JS (modifiable dans le nav)
-        // menu = celui choisi dans la liste(select) du form (pas forcément celui de l'url)
+        // menu = celui choisi dans la liste(select) du form (pas celui de l'url)
         $montantsMenu = $this->calculPrixMenu->calculer($menu, $commande->getNbPersonnes());
         $commande->setPrixMenu(number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', ''));
         $commande->setPrixLivraison(number_format($prixLivraison, 2, '.', '')); // prix deja en euros dans la classe CalculLivraison
@@ -33,6 +33,24 @@ class EnregistrementCommande
         $menu->setStock($menu->getStock() - $commande->getNbPersonnes());
 
         $this->em->persist($commande);
-        $this->em->flush(); // INSERT ici 
+        $this->em->flush(); // INSERT
+    }
+
+    // enregistre une commande qui a déjà été faite, modifiée par un client
+    public function enregistrerModification(Commande $commande, int $ancienNbPersonnes): void
+    {
+        // prix du menu et stock SI nb de pers à chgé
+        if ($commande->getNbPersonnes() !== $ancienNbPersonnes) {
+            $menu = $commande->getMenu();
+
+            // meme calcul que pour une nouvelle commande 
+            $montantsMenu = $this->calculPrixMenu->calculer($menu, $commande->getNbPersonnes());
+            $commande->setPrixMenu((number_format($montantsMenu['prixMenuFinalCentimes'] / 100, 2, '.', '')));
+
+            // on rend les anciennes places, puis on prend les nouvelles
+            $menu->setStock($menu->getStock() + $ancienNbPersonnes - $commande->getNbPersonnes());
+        }
+        // Pas de persist() -> la commande et le menu viennent de la base, Doctrine les surveille deja
+        $this->em->flush(); // UPDATE
     }
 }

@@ -7,7 +7,7 @@ use Symfony\Component\Form\AbstractType; // La classe dont on hérite
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface; // L'objet qui reçoit les ->add()
+use Symfony\Component\Form\FormBuilderInterface; // L'objet qui reçoit les ->add() ($builder)
 use Symfony\Component\OptionsResolver\OptionsResolver; // Pour régler data_class
 use Symfony\Component\Validator\Constraints as Assert; // pose les règles l'ors du remplissage d'un form spécifique, vérifiées lors d'un "isValid"
 use Symfony\Component\Form\Extension\Core\Type\PasswordType; // champ masqué ("*****")
