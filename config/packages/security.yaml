@@ -32,12 +32,15 @@ security:
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_EMPLOYE
+
     # Note: Only the *first* matching rule is applied
     access_control:
-        # Tout l'espace uilisateur : adresse qui commencent par /mon-compte
-        # ^ = "commence par" -> couvre donc les pages telles que : /mon-compte/commandes etc... 
+        # Tout l'espace utilisateur
         - { path: ^/mon-compte, roles: ROLE_UTILISATEUR }
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        # Tout l'espace employé
+        - { path: ^/employe, roles: ROLE_EMPLOYE }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:

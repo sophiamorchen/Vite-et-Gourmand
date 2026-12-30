@@ -42,8 +42,8 @@
                             {% if is_granted('ROLE_UTILISATEUR') %}
                                 <li class="nav-item"><a class="nav-link{% if route in ['app_mon_compte', 'app_mes_commandes', 'app_ma_commande', 'app_modifier_compte', 'app_modifier_commande'] %} active {% endif %}" {% if route == 'app_mon_compte' %} aria-current="page"{% endif %} href="{{ path('app_mon_compte') }}">{{ texteCompte }}</a></li>
                             {% else %}
-                                {# employe et admin : eux n'ont pas d'espace "Mes commandes" #}
-                                <li class="nav-item navbar-text d-block">{{ texteCompte }}</li> 
+                                {# employe et admin ont leur propre espace #}
+                                <li class="nav-item"><a class="nav-link{% if route == 'app_employe_commandes' %} active {% endif %}" {% if route == 'app_employe_commandes' %} aria-current="page"{% endif %} href="{{ path('app_employe_commandes') }}">{{ texteCompte }}</a></li> 
                             {% endif %}
                             {# _logout_main : route créée par Symfony (logout dans security.yaml ) <a href=""> = GET !!! /!\ Turbo préfetch et deconnecte/ferme la session avant meme de jeter la réponse#}
                             <li class="nav-item"><a class="nav-link" href="{{ path('_logout_main') }}" data-turbo-prefetch="false">Déconnexion</a></li>
